@@ -30,6 +30,41 @@
     initReveal();
     initPopup();
     initLoader();
+    initAutoSync();
+  }
+
+  /* ---------- Auto-sync with admin panel ---------- */
+  function initAutoSync() {
+    let lastJson = JSON.stringify(data);
+    const sync = () => {
+      let next;
+      try { next = loadData(); } catch (e) { return; }
+      const json = JSON.stringify(next);
+      if (json === lastJson) return;
+      lastJson = json;
+      data = next;
+      applyTheme();
+      renderNavBrand();
+      renderHero();
+      renderVerse();
+      renderPromoCarousel();
+      renderCategories();
+      renderProducts();
+      renderOffers();
+      renderAbout();
+    };
+
+    window.addEventListener('liberta:data-changed', sync);
+    window.addEventListener('storage', (e) => { if (!e.key || e.key === STORAGE_KEY) sync(); });
+    if (typeof BroadcastChannel !== 'undefined') {
+      try {
+        const channel = new BroadcastChannel('liberta_menu_sync');
+        channel.onmessage = (e) => { if (e.data && e.data.type === 'data-changed') sync(); };
+      } catch (e) { /* تجاهل */ }
+    }
+    // رجوع للتبويب بعد تعديل في لوحة التحكم
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
+    window.addEventListener('focus', sync);
   }
 
   /* ---------- Loader ---------- */

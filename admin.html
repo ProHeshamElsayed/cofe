@@ -23,12 +23,13 @@
   <div id="adminGate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#4e240f 0%,#3a1b0d 100%);padding:24px;font-family:'Cairo',sans-serif;">
     <div style="width:min(100%,440px);background:#fff8ee;border:1px solid rgba(78,36,15,.18);border-radius:24px;padding:32px 24px;box-shadow:0 20px 60px rgba(0,0,0,.28);text-align:center;color:#4e240f;">
       <img src="assets/logo.png" alt="Liberta" style="width:92px;height:92px;object-fit:contain;border-radius:20px;background:#fff1d4;padding:8px;margin:0 auto 16px;display:block;border:1px solid rgba(78,36,15,.12);">
-      <h2 style="margin:0 0 8px;font-size:1.6rem;font-weight:900;color:#4e240f;">لوحة التحكم</h2>
-      <p style="margin:0 0 20px;color:#7a5638;line-height:1.9;font-size:.95rem;">هذه المنطقة مخصصة لإدارة المنيو فقط. أدخل رمز الدخول للمتابعة.</p>
+      <h2 id="adminGateTitle" style="margin:0 0 8px;font-size:1.6rem;font-weight:900;color:#4e240f;">لوحة التحكم</h2>
+      <p id="adminGateDesc" style="margin:0 0 20px;color:#7a5638;line-height:1.9;font-size:.95rem;">هذه المنطقة مخصصة لإدارة المنيو فقط. أدخل رمز الدخول للمتابعة.</p>
       <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رمز الدخول" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
-      <div id="adminGateError" aria-live="polite" style="display:none;color:#b84a4a;font-size:.85rem;margin-bottom:10px;font-weight:700;">رمز الدخول غير صحيح</div>
+      <input id="adminPinConfirm" type="password" inputmode="numeric" autocomplete="new-password" placeholder="تأكيد رمز الدخول" style="display:none;width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
+      <div id="adminGateError" aria-live="polite" style="display:none;color:#b84a4a;font-size:.85rem;margin-bottom:10px;font-weight:700;"></div>
       <button id="adminGateBtn" style="width:100%;padding:14px 18px;border:none;border-radius:14px;background:#4e240f;color:#fff1d4;font-size:1rem;font-weight:800;cursor:pointer;">دخول</button>
-      <p style="margin:16px 0 0;color:#8a6a55;font-size:.78rem;line-height:1.8;">الرمز الافتراضي لأول مرة: <strong>1234</strong> (يمكن تغييره من الإعدادات)</p>
+      <p id="adminGateHint" style="margin:16px 0 0;color:#8a6a55;font-size:.78rem;line-height:1.8;">رمز الدخول خاص بك، لا تشاركه مع أحد.</p>
     </div>
   </div>
 

@@ -167,6 +167,15 @@ function loadData() {
 
 function saveData(data) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  // إشعار فوري لكل التبويبات المفتوحة على نفس النطاق عشان المنيو يتحدث تلقائياً.
+  try {
+    window.dispatchEvent(new CustomEvent('liberta:data-changed'));
+    if (typeof BroadcastChannel !== 'undefined') {
+      const ch = new BroadcastChannel('liberta_menu_sync');
+      ch.postMessage({ type: 'data-changed', t: Date.now() });
+      ch.close();
+    }
+  } catch (e) { /* متصفحات قديمة: حدث storage يكفي */ }
 }
 
 function resetData() {

@@ -13,8 +13,7 @@
   const qa = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
   /* ---------- Admin access hardening ---------- */
-  const PASS_KEY = 'liberta_admin_pin_v2';
-  const OLD_PASS_KEY = 'liberta_admin_pin';
+  const PASS_KEY = 'liberta_admin_pin_v3';
   const SALT_KEY = 'liberta_admin_salt';
   const SESSION_KEY = 'liberta_admin_auth';
   const SESSION_MS = 30 * 60 * 1000;
@@ -58,16 +57,23 @@
     return diff === 0;
   }
 
+  function hasStoredPin() {
+    const stored = localStorage.getItem(PASS_KEY);
+    return !!(stored && /^(sha256|fnv)\$/.test(stored));
+  }
+
   async function verifyPin(pin) {
-    const salt = getSalt();
-    let stored = localStorage.getItem(PASS_KEY);
-    if (!stored || !/^(sha256|fnv)\$/.test(stored)) {
-      const legacy = stored && !stored.includes('$') ? stored : (localStorage.getItem(OLD_PASS_KEY) || '1234');
-      stored = await pinHash(legacy, salt);
-      localStorage.setItem(PASS_KEY, stored);
-      localStorage.removeItem(OLD_PASS_KEY);
+    const stored = localStorage.getItem(PASS_KEY);
+    if (!stored || !/^(sha256|fnv)\$/.test(stored)) return false;
+    return safeEqual(await pinHash(pin, getSalt()), stored);
+  }
+
+  function pinRuleError(pin) {
+    if (!/^\d{4,12}$/.test(pin)) return 'رمز الدخول يجب أن يكون 4 إلى 12 رقماً';
+    if (/^(.)\1+$/.test(pin) || /^(0123|1234|4321|1111|0000|2580|1357)$/.test(pin)) {
+      return 'اختر رمزاً أقل شيوعاً';
     }
-    return safeEqual(await pinHash(pin, salt), stored);
+    return '';
   }
 
   function sessionValid() {
@@ -93,8 +99,15 @@
     const gate = document.getElementById('adminGate');
     const app = document.getElementById('adminApp');
     const input = document.getElementById('adminPinInput');
+    const confirm = document.getElementById('adminPinConfirm');
     const btn = document.getElementById('adminGateBtn');
     const err = document.getElementById('adminGateError');
+    const title = document.getElementById('adminGateTitle');
+    const desc = document.getElementById('adminGateDesc');
+    const hint = document.getElementById('adminGateHint');
+
+    // أول دخول أو بعد تحديث المفتاح: لا يوجد رمز افتراضي — أنشئ رمزك بنفسك.
+    let setupMode = !hasStoredPin();
 
     const unlock = () => {
       if (gate) gate.style.display = 'none';
@@ -112,10 +125,44 @@
       err.style.display = msg ? 'block' : 'none';
     };
 
+    const renderMode = () => {
+      if (setupMode) {
+        if (title) title.textContent = 'إنشاء رمز الدخول';
+        if (desc) desc.textContent = 'مرة واحدة فقط: اختر رمز دخول من 4 إلى 12 رقماً.';
+        if (confirm) confirm.style.display = 'block';
+        if (btn) btn.textContent = 'إنشاء رمز والدخول';
+        if (hint) hint.textContent = 'احفظ رمزك جيداً — لا يمكن استرجاعه.';
+        if (input) input.placeholder = 'رمز الدخول الجديد';
+      } else {
+        if (title) title.textContent = 'لوحة التحكم';
+        if (desc) desc.textContent = 'هذه المنطقة مخصصة لإدارة المنيو فقط. أدخل رمز الدخول للمتابعة.';
+        if (confirm) confirm.style.display = 'none';
+        if (btn) btn.textContent = 'دخول';
+        if (hint) hint.textContent = 'رمز الدخول خاص بك، لا تشاركه مع أحد.';
+        if (input) input.placeholder = 'رمز الدخول';
+      }
+    };
+    renderMode();
+
     const tryLogin = async () => {
       const until = Number(sessionStorage.getItem('liberta_admin_lock') || 0);
       if (until > Date.now()) return;
       const val = (input?.value || '').trim();
+
+      if (setupMode) {
+        const val2 = (confirm?.value || '').trim();
+        const rule = pinRuleError(val);
+        if (rule) { setError(rule); return; }
+        if (val !== val2) { setError('تأكيد الرمز غير مطابق'); return; }
+        localStorage.setItem(PASS_KEY, await pinHash(val, getSalt()));
+        sessionStorage.removeItem('liberta_admin_tries');
+        sessionStorage.removeItem('liberta_admin_lock');
+        setError('');
+        setupMode = false;
+        unlock();
+        return;
+      }
+
       if (!val) { setError('ادخل رمز الدخول'); return; }
 
       const ok = await verifyPin(val);
@@ -134,6 +181,7 @@
         sessionStorage.setItem('liberta_admin_lock', String(Date.now() + LOCK_MS));
         sessionStorage.setItem('liberta_admin_tries', '0');
         if (input) input.disabled = true;
+        if (confirm) confirm.disabled = true;
         if (btn) btn.disabled = true;
         const tick = () => {
           const left = Number(sessionStorage.getItem('liberta_admin_lock') || 0) - Date.now();
@@ -144,6 +192,7 @@
           }
           sessionStorage.removeItem('liberta_admin_lock');
           if (input) input.disabled = false;
+          if (confirm) confirm.disabled = false;
           if (btn) btn.disabled = false;
           setError('');
         };
@@ -154,7 +203,10 @@
     };
 
     btn?.addEventListener('click', tryLogin);
-    input?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
+    input?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { if (setupMode) confirm?.focus(); else tryLogin(); }
+    });
+    confirm?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
     input?.focus();
   }
 
@@ -1105,14 +1157,8 @@
 
       const newPin = ($('setAdminPin')?.value || '').trim();
       if (newPin) {
-        if (!/^\d{4,12}$/.test(newPin)) {
-          showToast('رمز الدخول يجب أن يكون 4 إلى 12 رقماً', 'error');
-          return;
-        }
-        if (/^(.)\1+$/.test(newPin) || /^(0123|1234|4321|1111|0000)$/.test(newPin)) {
-          showToast('اختر رمزاً أقل شيوعاً (مثلاً لا تستخدم 1234)', 'error');
-          return;
-        }
+        const rule = pinRuleError(newPin);
+        if (rule) { showToast(rule, 'error'); return; }
         localStorage.setItem(PASS_KEY, await pinHash(newPin, getSalt()));
         $('setAdminPin').value = '';
       }
