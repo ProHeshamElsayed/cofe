@@ -166,7 +166,15 @@ function loadData() {
 }
 
 function saveData(data) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  let serialized;
+  try {
+    serialized = JSON.stringify(data);
+    localStorage.setItem(STORAGE_KEY, serialized);
+  } catch (e) {
+    // مساحة المتصفح امتلأت — بلّغ بدل ما نرمي استثناء وتفشل العملية.
+    try { window.dispatchEvent(new CustomEvent('liberta:storage-error')); } catch (_) {}
+    return false;
+  }
   // إشعار فوري لكل التبويبات المفتوحة على نفس النطاق عشان المنيو يتحدث تلقائياً.
   try {
     window.dispatchEvent(new CustomEvent('liberta:data-changed'));
@@ -176,6 +184,7 @@ function saveData(data) {
       ch.close();
     }
   } catch (e) { /* متصفحات قديمة: حدث storage يكفي */ }
+  return true;
 }
 
 function resetData() {

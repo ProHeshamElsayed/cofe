@@ -432,6 +432,12 @@
         pill.innerHTML = '<i class="fa-solid fa-rotate"></i> جارٍ المزامنة...';
         setTimeout(stamp, 650);
       });
+      window.addEventListener('liberta:storage-error', () => {
+        lastStorageErrorAt = Date.now();
+        pill.classList.add('syncing');
+        pill.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> مساحة المتصفح ممتلئة';
+        showToast('مساحة التخزين امتلأت — الصور كبيرة جداً. استخدم رابط صورة أو احذف صور قديمة.', 'error');
+      });
     }
 
     $('themeToggleAdmin').addEventListener('click', toggleTheme);
@@ -1280,7 +1286,10 @@
       .slice(0, 24);
   }
 
+  let lastStorageErrorAt = 0;
   function showToast(message, type) {
+    // لو الحفظ فشل بسبب المساحة، ما نعرضش رسالة نجاح كدابة بعدها مباشرة.
+    if (type !== 'error' && Date.now() - lastStorageErrorAt < 1800) return;
     const wrap = $('toastWrap');
     const el = document.createElement('div');
     el.className = 'toast-msg ' + (type || '');
@@ -1314,30 +1323,61 @@
     }
   }
 
-  function handleFilePreview(fileInput, imgEl, wrap, urlInput, forceShow) {
+  // ضغط الصور قبل تخزينها في localStorage عشان ما نملاش المساحة (الحد تقريباً 5MB).
+  function compressImageFile(file, maxDim = 1400, quality = 0.72) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('قراءة الصورة فشلت'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('فك الصورة فشل'));
+        img.onload = () => {
+          try {
+            const scale = Math.min(1, maxDim / Math.max(img.width || 1, img.height || 1));
+            const w = Math.max(1, Math.round((img.width || 1) * scale));
+            const h = Math.max(1, Math.round((img.height || 1) * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
+              ctx.drawImage(img, 0, 0, w, h);
+            }
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          } catch (err) { reject(err); }
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleFilePreview(fileInput, imgEl, wrap, urlInput, forceShow) {
     const file = fileInput && fileInput.files && fileInput.files[0];
     if (!file) return;
     if (!file.type.startsWith('image/')) {
       showToast('يرجى اختيار ملف صورة صالح', 'error');
       return;
     }
-    // limit to ~2.5MB to keep localStorage sane
-    const max = 2.5 * 1024 * 1024;
-    if (file.size > max) {
-      showToast('الصورة كبيرة جداً (الحد 2.5MB). استخدم رابط صورة أو صورة أصغر.', 'error');
+    const maxInput = 20 * 1024 * 1024;
+    if (file.size > maxInput) {
+      showToast('الصورة كبيرة جداً (الحد 20MB قبل الضغط).', 'error');
       fileInput.value = '';
       return;
     }
-    const reader = new FileReader();
-    reader.onload = function (e) {
-      const result = e.target.result;
+    try {
+      const result = await compressImageFile(file);
       imgEl.src = result;
       imgEl.classList.add('show');
       if (wrap) wrap.style.display = 'block';
       if (forceShow) imgEl.style.display = 'block';
-      if (urlInput) urlInput.value = result; // store as data URL
-    };
-    reader.readAsDataURL(file);
+      if (urlInput) urlInput.value = result; // صورة مضغوطة جاهزة للتخزين
+      showToast('تم ضغط الصورة وتجهيزها للحفظ', 'success');
+    } catch (e) {
+      showToast('تعذرت معالجة الصورة — جرّب صورة أخرى', 'error');
+      fileInput.value = '';
+    }
   }
 
 })();

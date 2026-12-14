@@ -1,4 +1,4 @@
-const CACHE_NAME = 'liberta-menu-v2';
+const CACHE_NAME = 'liberta-menu-v3';
 const APP_SHELL = [
   './',
   './index.html',
