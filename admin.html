@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4e240f">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' https: data: blob:; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>لوحة التحكم | كافيه ليبيرتا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Access Gate -->
+  <div id="adminGate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#4e240f 0%,#3a1b0d 100%);padding:24px;font-family:'Cairo',sans-serif;">
+    <div style="width:min(100%,440px);background:#fff8ee;border:1px solid rgba(78,36,15,.18);border-radius:24px;padding:32px 24px;box-shadow:0 20px 60px rgba(0,0,0,.28);text-align:center;color:#4e240f;">
+      <img src="assets/logo.png" alt="Liberta" style="width:92px;height:92px;object-fit:contain;border-radius:20px;background:#fff1d4;padding:8px;margin:0 auto 16px;display:block;border:1px solid rgba(78,36,15,.12);">
+      <h2 style="margin:0 0 8px;font-size:1.6rem;font-weight:900;color:#4e240f;">لوحة التحكم</h2>
+      <p style="margin:0 0 20px;color:#7a5638;line-height:1.9;font-size:.95rem;">هذه المنطقة مخصصة لإدارة المنيو فقط. أدخل رمز الدخول للمتابعة.</p>
+      <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رمز الدخول" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
+      <div id="adminGateError" aria-live="polite" style="display:none;color:#b84a4a;font-size:.85rem;margin-bottom:10px;font-weight:700;">رمز الدخول غير صحيح</div>
+      <button id="adminGateBtn" style="width:100%;padding:14px 18px;border:none;border-radius:14px;background:#4e240f;color:#fff1d4;font-size:1rem;font-weight:800;cursor:pointer;">دخول</button>
+      <p style="margin:16px 0 0;color:#8a6a55;font-size:.78rem;line-height:1.8;">الرمز الافتراضي لأول مرة: <strong>1234</strong> (يمكن تغييره من الإعدادات)</p>
+    </div>
+  </div>
+
+  <div class="admin-app" id="adminApp" style="display:none;">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/logo.png" alt="Liberta" class="sidebar-logo" id="sideLogo">
+        <div class="sidebar-brand-text">
+          <span class="sidebar-name">كافيه ليبيرتا</span>
+          <span class="sidebar-sub">لوحة التحكم</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-label">الرئيسية</p>
+        <button class="nav-item active" data-page="dashboard"><i class="fa-solid fa-chart-pie"></i><span>نظرة عامة</span></button>
+        
+        <p class="nav-label">إدارة المنيو</p>
+        <button class="nav-item" data-page="products"><i class="fa-solid fa-mug-hot"></i><span>المنتجات</span></button>
+        <button class="nav-item" data-page="categories"><i class="fa-solid fa-tags"></i><span>الأقسام</span></button>
+        
+        <p class="nav-label">المحتوى والعروض</p>
+        <button class="nav-item" data-page="banners"><i class="fa-solid fa-images"></i><span>البنرات الإعلانية</span></button>
+        <button class="nav-item" data-page="offers"><i class="fa-solid fa-fire"></i><span>العروض الحصرية</span></button>
+        <button class="nav-item" data-page="popup"><i class="fa-solid fa-window-restore"></i><span>النافذة المنبثقة</span></button>
+        
+        <p class="nav-label">الإعدادات</p>
+        <button class="nav-item" data-page="settings"><i class="fa-solid fa-gear"></i><span>إعدادات الكافيه</span></button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button type="button" class="btn-side-preview" id="btnExportPublished" style="margin-bottom:8px;cursor:pointer;font-family:inherit;" title="تصدير بيانات المنيو للنشر على الموقع"><i class="fa-solid fa-file-export"></i> تصدير للنشر</button>
+        <a href="index.html" class="btn-side-preview" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> معاينة المنيو</a>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="topbar-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="القائمة"><i class="fa-solid fa-bars"></i></button>
+          <div class="topbar-title-wrap">
+            <h1 class="topbar-title" id="pageTitle">نظرة عامة</h1>
+            <p class="topbar-sub" id="pageSub">ملخص سريع لأداء ومحتوى المنيو</p>
+          </div>
+        </div>
+        <div class="topbar-left">
+          <button class="topbar-btn" id="themeToggleAdmin" aria-label="تبديل الوضع" title="تبديل الوضع"><i class="fa-solid fa-moon"></i></button>
+          <a class="topbar-btn" href="index.html" target="_blank" rel="noopener noreferrer" title="معاينة المنيو"><i class="fa-solid fa-eye"></i></a>
+          <button class="topbar-btn" id="adminLogout" aria-label="تسجيل الخروج" title="تسجيل الخروج"><i class="fa-solid fa-right-from-bracket"></i></button>
+          <div class="admin-avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="page-dashboard">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-ico"><i class="fa-solid fa-mug-hot"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="statProductsCount">0</span>
+                <span class="stat-label">إجمالي المنتجات</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ico ico-gold"><i class="fa-solid fa-tags"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="statCategoriesCount">0</span>
+                <span class="stat-label">الأقسام</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ico ico-rose"><i class="fa-solid fa-fire"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="statOffersCount">0</span>
+                <span class="stat-label">العروض النشطة</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-ico ico-green"><i class="fa-solid fa-images"></i></div>
+              <div class="stat-info">
+                <span class="stat-value" id="statBannersCount">0</span>
+                <span class="stat-label">البنرات النشطة</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4 mt-1">
+            <div class="col-lg-7">
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">آخر المنتجات</h2>
+                    <p class="panel-sub">أحدث الأصناف المضافة للمنيو</p>
+                  </div>
+                  <button class="btn-soft" data-goto="products">عرض الكل</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>المنتج</th>
+                        <th>القسم</th>
+                        <th>السعر</th>
+                        <th>الحالة</th>
+                      </tr>
+                    </thead>
+                    <tbody id="recentProductsBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="panel h-100">
+                <div class="panel-head">
+                  <div>
+                    <h2 class="panel-title">إجراءات سريعة</h2>
+                    <p class="panel-sub">اختصارات لأهم المهام</p>
+                  </div>
+                </div>
+                <div class="quick-actions">
+                  <button class="quick-action" id="qaAddProduct"><i class="fa-solid fa-plus"></i><span>إضافة منتج جديد</span></button>
+                  <button class="quick-action" id="qaAddCategory"><i class="fa-solid fa-folder-plus"></i><span>إضافة قسم جديد</span></button>
+                  <button class="quick-action" id="qaAddBanner"><i class="fa-solid fa-image"></i><span>إضافة بنر إعلاني</span></button>
+                  <button class="quick-action" id="qaAddOffer"><i class="fa-solid fa-percent"></i><span>إضافة عرض جديد</span></button>
+                </div>
+                <div class="panel-divider"></div>
+                <div class="panel-head pt-0">
+                  <div>
+                    <h2 class="panel-title">حالة المنيو</h2>
+                    <p class="panel-sub">معلومات عامة</p>
+                  </div>
+                </div>
+                <ul class="status-list">
+                  <li><span>اسم الكافيه</span><strong id="dashCafeName">-</strong></li>
+                  <li><span>العملة</span><strong id="dashCurrency">-</strong></li>
+                  <li><span>النافذة المنبثقة</span><strong id="dashPopupStatus" class="pill">-</strong></li>
+                  <li><span>الوضع</span><strong id="dashThemeStatus">-</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- PRODUCTS -->
+        <section class="page" id="page-products">
+          <div class="panel">
+            <div class="panel-head panel-head-wrap">
+              <div>
+                <h2 class="panel-title">إدارة المنتجات</h2>
+                <p class="panel-sub">أضف وعدّل واحذف منتجات المنيو بكل سهولة</p>
+              </div>
+              <button class="btn-gold-admin" id="btnAddProduct"><i class="fa-solid fa-plus"></i> إضافة منتج</button>
+            </div>
+            <div class="filters-row">
+              <div class="filter-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="productSearch" class="admin-input" placeholder="ابحث عن منتج...">
+              </div>
+              <select id="productFilterCategory" class="admin-input admin-select filter-select">
+                <option value="all">كل الأقسام</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الصورة</th>
+                    <th>اسم المنتج</th>
+                    <th>القسم</th>
+                    <th>السعر</th>
+                    <th>شارة</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="productsTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-inline" id="productsEmpty">لا توجد منتجات مطابقة.</div>
+          </div>
+        </section>
+
+        <!-- CATEGORIES -->
+        <section class="page" id="page-categories">
+          <div class="panel">
+            <div class="panel-head panel-head-wrap">
+              <div>
+                <h2 class="panel-title">إدارة الأقسام</h2>
+                <p class="panel-sub">نظّم أقسام المنيو وترتيبها وأيقوناتها</p>
+              </div>
+              <button class="btn-gold-admin" id="btnAddCategory"><i class="fa-solid fa-plus"></i> إضافة قسم</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الأيقونة</th>
+                    <th>اسم القسم</th>
+                    <th>المعرّف (ID)</th>
+                    <th>عدد المنتجات</th>
+                    <th>الترتيب</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="categoriesTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-inline" id="categoriesEmpty">لا توجد أقسام بعد.</div>
+          </div>
+        </section>
+
+        <!-- BANNERS -->
+        <section class="page" id="page-banners">
+          <div class="panel">
+            <div class="panel-head panel-head-wrap">
+              <div>
+                <h2 class="panel-title">البنرات الإعلانية</h2>
+                <p class="panel-sub">تحكم ببنرات الهيرو والسلايدر الإعلاني</p>
+              </div>
+              <button class="btn-gold-admin" id="btnAddBanner"><i class="fa-solid fa-plus"></i> إضافة بنر</button>
+            </div>
+            <div class="banners-admin-grid" id="bannersAdminGrid"></div>
+            <div class="empty-inline" id="bannersEmpty">لا توجد بنرات بعد.</div>
+          </div>
+        </section>
+
+        <!-- OFFERS -->
+        <section class="page" id="page-offers">
+          <div class="panel">
+            <div class="panel-head panel-head-wrap">
+              <div>
+                <h2 class="panel-title">العروض الحصرية</h2>
+                <p class="panel-sub">أضف عروض خاصة واجذب عملاءك</p>
+              </div>
+              <button class="btn-gold-admin" id="btnAddOffer"><i class="fa-solid fa-plus"></i> إضافة عرض</button>
+            </div>
+            <div class="table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>الصورة</th>
+                    <th>العنوان</th>
+                    <th>الوصف</th>
+                    <th>السعر القديم</th>
+                    <th>السعر الجديد</th>
+                    <th>الحالة</th>
+                    <th>إجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="offersTableBody"></tbody>
+              </table>
+            </div>
+            <div class="empty-inline" id="offersEmpty">لا توجد عروض بعد.</div>
+          </div>
+        </section>
+
+        <!-- POPUP -->
+        <section class="page" id="page-popup">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">النافذة المنبثقة</h2>
+                <p class="panel-sub">نافذة ترويجية تظهر للزائر عند فتح المنيو</p>
+              </div>
+            </div>
+            <form id="popupForm" class="admin-form">
+              <div class="form-switch-row">
+                <label class="switch">
+                  <input type="checkbox" id="popupEnabled">
+                  <span class="switch-slider"></span>
+                </label>
+                <div>
+                  <span class="switch-label">تفعيل النافذة المنبثقة</span>
+                  <p class="muted small mb-0">تظهر مرة واحدة لكل جلسة زيارة</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label">عنوان النافذة</label>
+                  <input type="text" id="popupTitle" class="admin-input" placeholder="مثال: عرض حصري!">
+                </div>
+                <div class="field">
+                  <label class="field-label">نص الشارة (Badge)</label>
+                  <input type="text" id="popupBadge" class="admin-input" placeholder="مثال: حصري">
+                </div>
+                <div class="field field-full">
+                  <label class="field-label">نص الرسالة</label>
+                  <textarea id="popupText" class="admin-input" rows="3" placeholder="اكتب نص العرض..."></textarea>
+                </div>
+                <div class="field">
+                  <label class="field-label">نص الزر</label>
+                  <input type="text" id="popupButtonText" class="admin-input" placeholder="مثال: تصفح المنيو">
+                </div>
+                <div class="field">
+                  <label class="field-label">صورة النافذة (رابط)</label>
+                  <input type="text" id="popupImage" class="admin-input" placeholder="https://...">
+                </div>
+                <div class="field field-full">
+                  <label class="field-label">أو ارفع صورة</label>
+                  <input type="file" id="popupImageFile" class="admin-input" accept="image/*">
+                </div>
+              </div>
+              <div class="image-preview-wrap">
+                <img id="popupImagePreview" class="image-preview" alt="معاينة">
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn-gold-admin"><i class="fa-solid fa-floppy-disk"></i> حفظ النافذة</button>
+              </div>
+            </form>
+          </div>
+        </section>
+        <!-- SETTINGS -->
+        <section class="page" id="page-settings">
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">إعدادات الكافيه</h2>
+                <p class="panel-sub">تحكم بمعلومات الهوية والتواصل والمظهر</p>
+              </div>
+            </div>
+            <form id="settingsForm" class="admin-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label class="field-label">رمز دخول لوحة التحكم</label>
+                  <input type="password" id="setAdminPin" class="admin-input" placeholder="اتركه كما هو أو أدخل رمزاً جديداً" autocomplete="new-password">
+                </div>
+                <div class="field">
+                  <label class="field-label">ملاحظة أمان</label>
+                  <div class="admin-input" style="display:flex;align-items:center;min-height:48px;background:rgba(255,241,212,0.06);color:#eadbc4;">احفظ الرمز ولا تشاركه إلا مع المسؤول</div>
+                </div>
+                <div class="field">
+                  <label class="field-label">اسم الكافيه (عربي)</label>
+                  <input type="text" id="setName" class="admin-input" required>
+                </div>
+                <div class="field">
+                  <label class="field-label">الاسم بالإنجليزية</label>
+                  <input type="text" id="setNameEn" class="admin-input" placeholder="LIBERTA CAFE">
+                </div>
+                <div class="field field-full">
+                  <label class="field-label">الشعار (Tagline)</label>
+                  <input type="text" id="setTagline" class="admin-input" placeholder="حيث يلتقي الذوق بالأصالة">
+                </div>
+                <div class="field">
+                  <label class="field-label">رقم الهاتف</label>
+                  <input type="text" id="setPhone" class="admin-input" placeholder="+20 100 000 0000">
+                </div>
+                <div class="field">
+                  <label class="field-label">العنوان</label>
+                  <input type="text" id="setAddress" class="admin-input" placeholder="العنوان هنا">
+                </div>
+                <div class="field">
+                  <label class="field-label">رابط واتساب</label>
+                  <input type="text" id="setWhatsapp" class="admin-input" placeholder="https://wa.me/...">
+                </div>
+                <div class="field">
+                  <label class="field-label">رابط انستجرام</label>
+                  <input type="text" id="setInstagram" class="admin-input" placeholder="https://instagram.com/...">
+                </div>
+                <div class="field">
+                  <label class="field-label">رابط فيسبوك</label>
+                  <input type="text" id="setFacebook" class="admin-input" placeholder="https://facebook.com/...">
+                </div>
+                <div class="field">
+                  <label class="field-label">العملة</label>
+                  <input type="text" id="setCurrency" class="admin-input" placeholder="ر.س">
+                </div>
+
+                <div class="field field-full section-divider-label"><span>الآية القرآنية</span></div>
+                <div class="field field-full">
+                  <label class="field-label">نص الآية</label>
+                  <textarea id="setVerse" class="admin-input" rows="3"></textarea>
+                </div>
+                <div class="field">
+                  <label class="field-label">مرجع الآية</label>
+                  <input type="text" id="setVerseRef" class="admin-input" placeholder="سورة البقرة - ١٧٢">
+                </div>
+                <div class="field">
+                  <label class="field-label">نص زر/عنوان الصوت</label>
+                  <input type="text" id="setVerseAudioLabel" class="admin-input" placeholder="استماع للآية">
+                </div>
+                <div class="field field-full">
+                  <label class="field-label">رابط صوت الآية (MP3)</label>
+                  <input type="text" id="setVerseAudio" class="admin-input" placeholder="https://...mp3">
+                  <small class="muted small">يمكنك وضع رابط تلاوة مباشر (MP3). اتركه فارغاً لإخفاء مشغل الصوت.</small>
+                </div>
+
+                <div class="field field-full section-divider-label"><span>ألوان وهوية التطبيق</span></div>
+                <div class="field">
+                  <label class="field-label">اللون الأساسي (الخلفيات/البني)</label>
+                  <div style="display:flex;gap:10px;align-items:center;">
+                    <input type="color" id="setColorBasePicker" class="admin-input" style="width:64px;min-width:64px;padding:6px;height:48px;">
+                    <input type="text" id="setColorBase" class="admin-input" placeholder="#4e240f">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label">لون التمييز (الكريمي/الذهبي)</label>
+                  <div style="display:flex;gap:10px;align-items:center;">
+                    <input type="color" id="setColorAccentPicker" class="admin-input" style="width:64px;min-width:64px;padding:6px;height:48px;">
+                    <input type="text" id="setColorAccent" class="admin-input" placeholder="#fff1d4">
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field-label">شكل الشعار</label>
+                  <select id="setLogoShape" class="admin-input admin-select">
+                    <option value="plain">بدون شكل (كما هو)</option>
+                    <option value="rounded">مستطيل بحواف ناعمة</option>
+                    <option value="circle">دائري</option>
+                    <option value="square">مربع</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label">إطار خلف الشعار</label>
+                  <select id="setLogoFrame" class="admin-input admin-select">
+                    <option value="false">بدون إطار (موصى به)</option>
+                    <option value="true">إطار خفيف</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label class="field-label">حجم الشعار في الناف بار (px)</label>
+                  <input type="number" id="setLogoNavSize" class="admin-input" min="40" max="140" step="2" placeholder="72">
+                </div>
+                <div class="field">
+                  <label class="field-label">حجم الشعار في الهيرو (px)</label>
+                  <input type="number" id="setLogoHeroSize" class="admin-input" min="90" max="320" step="5" placeholder="180">
+                </div>
+
+                <div class="field field-full section-divider-label"><span>صور الهوية والهيرو</span></div>
+                <div class="field">
+                  <label class="field-label">رابط الشعار (Logo URL)</label>
+                  <input type="text" id="setLogo" class="admin-input" placeholder="assets/logo.png">
+                </div>
+                <div class="field">
+                  <label class="field-label">رفع شعار جديد</label>
+                  <input type="file" id="setLogoFile" class="admin-input" accept="image/*">
+                </div>
+                <div class="field">
+                  <label class="field-label">رابط صورة الهيرو الرئيسية</label>
+                  <input type="text" id="setHeroImage" class="admin-input" placeholder="https://...">
+                </div>
+                <div class="field">
+                  <label class="field-label">رفع صورة هيرو</label>
+                  <input type="file" id="setHeroImageFile" class="admin-input" accept="image/*">
+                </div>
+                <div class="field">
+                  <label class="field-label">عنوان الهيرو</label>
+                  <input type="text" id="setHeroTitle" class="admin-input">
+                </div>
+                <div class="field">
+                  <label class="field-label">النص الفرعي للهيرو</label>
+                  <input type="text" id="setHeroSubtitle" class="admin-input">
+                </div>
+              </div>
+
+              <div class="previews-row">
+                <div class="preview-box">
+                  <span class="preview-label">معاينة الشعار</span>
+                  <img id="logoPreview" class="preview-logo" alt="logo preview">
+                </div>
+                <div class="preview-box wide">
+                  <span class="preview-label">معاينة صورة الهيرو</span>
+                  <img id="heroPreview" class="preview-hero" alt="hero preview">
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn-gold-admin"><i class="fa-solid fa-floppy-disk"></i> حفظ الإعدادات</button>
+                <button type="button" class="btn-danger-admin" id="btnResetData"><i class="fa-solid fa-rotate-left"></i> إعادة ضبط البيانات الافتراضية</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Generic Modal (Product / Category / Banner / Offer) -->
+  <div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+      <div class="modal-content admin-modal">
+        <div class="modal-header admin-modal-header">
+          <h5 class="modal-title" id="formModalTitle">إضافة</h5>
+          <button type="button" class="modal-close-btn" data-bs-dismiss="modal" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="modal-body admin-modal-body">
+          <form id="entityForm" class="admin-form">
+            <input type="hidden" id="entityType">
+            <input type="hidden" id="entityId">
+            <div class="form-grid" id="entityFields">
+              <!-- dynamic fields -->
+            </div>
+            <div class="image-preview-wrap mt-2" id="entityPreviewWrap" style="display:none;">
+              <img id="entityImagePreview" class="image-preview" alt="معاينة">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer admin-modal-footer">
+          <button type="button" class="btn-muted-admin" data-bs-dismiss="modal">إلغاء</button>
+          <button type="button" class="btn-gold-admin" id="saveEntityBtn"><i class="fa-solid fa-floppy-disk"></i> حفظ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Modal -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content admin-modal">
+        <div class="modal-body confirm-body">
+          <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <h5 id="confirmTitle">تأكيد الحذف</h5>
+          <p id="confirmText">هل أنت متأكد؟ لا يمكن التراجع عن هذا الإجراء.</p>
+          <div class="confirm-actions">
+            <button type="button" class="btn-muted-admin" data-bs-dismiss="modal">إلغاء</button>
+            <button type="button" class="btn-danger-admin" id="confirmYesBtn">حذف</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/published-data.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
+
+
+
+
+
+

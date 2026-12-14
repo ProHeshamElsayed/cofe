@@ -1,0 +1,37 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220" viewBox="0 0 220 220">
+  <defs>
+    <radialGradient id="g1" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f6e7b2"/>
+      <stop offset="45%" stop-color="#d4a853"/>
+      <stop offset="100%" stop-color="#8a5a1f"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#2a1a12"/>
+      <stop offset="100%" stop-color="#120b07"/>
+    </radialGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <circle cx="110" cy="110" r="104" fill="url(#g2)" stroke="url(#g1)" stroke-width="6"/>
+  <circle cx="110" cy="110" r="92" fill="none" stroke="#d4a853" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.8"/>
+  <circle cx="110" cy="110" r="78" fill="none" stroke="#d4a853" stroke-width="0.8" opacity="0.5"/>
+  <!-- coffee cup -->
+  <g filter="url(#glow)" transform="translate(110,96)">
+    <path d="M-28 10 L-22 48 Q-20 58 -8 60 L8 60 Q20 58 22 48 L28 10 Z" fill="none" stroke="url(#g1)" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M28 18 L38 18 Q48 20 48 32 Q48 44 38 46 L25 46" fill="none" stroke="url(#g1)" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="0" cy="10" rx="29" ry="7" fill="none" stroke="url(#g1)" stroke-width="2.5"/>
+    <path d="M-14 10 Q-16 -2 -10 -10 Q-6 -16 -10 -24" fill="none" stroke="#d4a853" stroke-width="2" stroke-linecap="round"/>
+    <path d="M0 6 Q-2 -6 4 -14 Q8 -20 4 -28" fill="none" stroke="#f0d78a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M14 10 Q12 -2 18 -10 Q22 -16 18 -24" fill="none" stroke="#d4a853" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-34" y1="66" x2="34" y2="66" stroke="url(#g1)" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text x="110" y="178" font-family="Georgia, 'Times New Roman', serif" font-size="26" fill="url(#g1)" text-anchor="middle" letter-spacing="5" font-weight="700">LIBERTA</text>
+  <text x="110" y="196" font-family="Georgia, serif" font-size="9" fill="#d4a853" text-anchor="middle" letter-spacing="6" opacity="0.9">CAFE &amp; LOUNGE</text>
+  <!-- small stars -->
+  <g fill="#d4a853">
+    <polygon points="110,18 112,24 118,24 113,28 115,34 110,30 105,34 107,28 102,24 108,24" transform="scale(0.7) translate(47,10)"/>
+    <circle cx="38" cy="110" r="2"/><circle cx="182" cy="110" r="2"/>
+  </g>
+</svg>
