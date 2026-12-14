@@ -216,6 +216,9 @@ body.theme-light .topbar { background: rgba(255, 248, 234, 0.9); }
 .topbar-title { font-size: 1.45rem; font-weight: 900; color: var(--text); line-height: 1.2; }
 .topbar-sub { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
 .topbar-left { display: flex; align-items: center; gap: 10px; }
+.sync-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid rgba(95,191,138,.35);background:rgba(95,191,138,.12);color:var(--success);font-size:.76rem;font-weight:800;white-space:nowrap;transition:.3s}
+.sync-pill.syncing{color:#e8cfa0;border-color:rgba(232,207,160,.4);background:rgba(232,207,160,.12)}
+@media (max-width:576px){.sync-pill{display:none}}
 .topbar-btn {
   width: 42px; height: 42px;
   border-radius: 12px;

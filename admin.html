@@ -27,9 +27,12 @@
       <p id="adminGateDesc" style="margin:0 0 20px;color:#7a5638;line-height:1.9;font-size:.95rem;">هذه المنطقة مخصصة لإدارة المنيو فقط. أدخل رمز الدخول للمتابعة.</p>
       <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رمز الدخول" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
       <input id="adminPinConfirm" type="password" inputmode="numeric" autocomplete="new-password" placeholder="تأكيد رمز الدخول" style="display:none;width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
+      <input id="adminRecoveryInput" type="password" autocomplete="off" placeholder="رمز الاستعادة (للطوارئ)" style="display:none;width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
+      <input id="adminRecoveryConfirm" type="password" autocomplete="off" placeholder="تأكيد رمز الاستعادة" style="display:none;width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
       <div id="adminGateError" aria-live="polite" style="display:none;color:#b84a4a;font-size:.85rem;margin-bottom:10px;font-weight:700;"></div>
       <button id="adminGateBtn" style="width:100%;padding:14px 18px;border:none;border-radius:14px;background:#4e240f;color:#fff1d4;font-size:1rem;font-weight:800;cursor:pointer;">دخول</button>
-      <p id="adminGateHint" style="margin:16px 0 0;color:#8a6a55;font-size:.78rem;line-height:1.8;">رمز الدخول خاص بك، لا تشاركه مع أحد.</p>
+      <p style="margin:12px 0 0;"><button type="button" id="adminForgotBtn" style="background:none;border:none;color:#8a6a55;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:underline;">نسيت رمز الدخول؟</button></p>
+      <p id="adminGateHint" style="margin:10px 0 0;color:#8a6a55;font-size:.78rem;line-height:1.8;">رمز الدخول خاص بك، لا تشاركه مع أحد.</p>
     </div>
   </div>
 
@@ -81,6 +84,7 @@
           </div>
         </div>
         <div class="topbar-left">
+          <span class="sync-pill" id="syncPill" title="حالة المزامنة مع المنيو"><i class="fa-solid fa-circle-check"></i> متزامن</span>
           <button class="topbar-btn" id="themeToggleAdmin" aria-label="تبديل الوضع" title="تبديل الوضع"><i class="fa-solid fa-moon"></i></button>
           <a class="topbar-btn" href="index.html" target="_blank" rel="noopener noreferrer" title="معاينة المنيو"><i class="fa-solid fa-eye"></i></a>
           <button class="topbar-btn" id="adminLogout" aria-label="تسجيل الخروج" title="تسجيل الخروج"><i class="fa-solid fa-right-from-bracket"></i></button>
@@ -362,6 +366,11 @@
                 <div class="field">
                   <label class="field-label">رمز دخول لوحة التحكم</label>
                   <input type="password" id="setAdminPin" class="admin-input" placeholder="اتركه كما هو أو أدخل رمزاً جديداً" autocomplete="new-password">
+                </div>
+                <div class="field">
+                  <label class="field-label">رمز الاستعادة (لحالات النسيان)</label>
+                  <input type="password" id="setRecoveryCode" class="admin-input" placeholder="اتركه فارغاً للإبقاء على الحالي" autocomplete="new-password">
+                  <small class="muted small">استخدمه على شاشة الدخول لاستعادة رمزك لو نسيته.</small>
                 </div>
                 <div class="field field-full">
                   <label class="field-label">ملاحظة أمان</label>

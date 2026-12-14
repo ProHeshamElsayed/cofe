@@ -14,6 +14,7 @@
 
   /* ---------- Admin access hardening ---------- */
   const PASS_KEY = 'liberta_admin_pin_v3';
+  const RECOVERY_KEY = 'liberta_admin_recovery_v1';
   const SALT_KEY = 'liberta_admin_salt';
   const SESSION_KEY = 'liberta_admin_auth';
   const SESSION_MS = 30 * 60 * 1000;
@@ -76,6 +77,22 @@
     return '';
   }
 
+  function hasRecovery() {
+    const v = localStorage.getItem(RECOVERY_KEY);
+    return !!(v && /^(sha256|fnv)\$/.test(v));
+  }
+
+  async function verifyRecovery(code) {
+    const stored = localStorage.getItem(RECOVERY_KEY);
+    if (!stored || !/^(sha256|fnv)\$/.test(stored)) return false;
+    return safeEqual(await pinHash('rec:' + code, getSalt()), stored);
+  }
+
+  function recoveryRuleError(code) {
+    if (code.length < 6 || code.length > 30) return 'رمز الاستعادة يجب أن يكون 6 إلى 30 حرفاً/رقماً';
+    return '';
+  }
+
   function sessionValid() {
     return Number(sessionStorage.getItem(SESSION_KEY) || 0) > Date.now();
   }
@@ -100,14 +117,17 @@
     const app = document.getElementById('adminApp');
     const input = document.getElementById('adminPinInput');
     const confirm = document.getElementById('adminPinConfirm');
+    const recoveryInput = document.getElementById('adminRecoveryInput');
+    const recoveryConfirm = document.getElementById('adminRecoveryConfirm');
+    const forgotBtn = document.getElementById('adminForgotBtn');
     const btn = document.getElementById('adminGateBtn');
     const err = document.getElementById('adminGateError');
     const title = document.getElementById('adminGateTitle');
     const desc = document.getElementById('adminGateDesc');
     const hint = document.getElementById('adminGateHint');
 
-    // أول دخول أو بعد تحديث المفتاح: لا يوجد رمز افتراضي — أنشئ رمزك بنفسك.
-    let setupMode = !hasStoredPin();
+    // setup = أول مرة | login = عادي | recover = نسيت الرمز
+    let mode = !hasStoredPin() ? 'setup' : 'login';
 
     const unlock = () => {
       if (gate) gate.style.display = 'none';
@@ -125,64 +145,53 @@
       err.style.display = msg ? 'block' : 'none';
     };
 
+    const show = (el, on) => { if (el) el.style.display = on ? 'block' : 'none'; };
+
     const renderMode = () => {
-      if (setupMode) {
+      [input, confirm, recoveryInput, recoveryConfirm].forEach(el => { if (el) { el.value = ''; el.disabled = false; } });
+      setError('');
+      if (btn) btn.disabled = false;
+      if (forgotBtn) forgotBtn.style.display = (mode === 'setup') ? 'none' : '';
+
+      if (mode === 'setup') {
         if (title) title.textContent = 'إنشاء رمز الدخول';
-        if (desc) desc.textContent = 'مرة واحدة فقط: اختر رمز دخول من 4 إلى 12 رقماً.';
-        if (confirm) confirm.style.display = 'block';
+        if (desc) desc.textContent = 'مرة واحدة فقط: اختر رمز دخول ورمز استعادة للطوارئ.';
+        show(confirm, true); show(recoveryInput, true); show(recoveryConfirm, true);
         if (btn) btn.textContent = 'إنشاء رمز والدخول';
-        if (hint) hint.textContent = 'احفظ رمزك جيداً — لا يمكن استرجاعه.';
-        if (input) input.placeholder = 'رمز الدخول الجديد';
+        if (hint) hint.textContent = 'احفظ الرمزين في مكان آمن — رمز الاستعادة يرجّعك لو نسيت الدخول.';
+        if (input) input.placeholder = 'رمز الدخول الجديد (4-12 رقماً)';
+        if (recoveryInput) recoveryInput.placeholder = 'رمز الاستعادة (6-30 حرفاً/رقماً)';
+      } else if (mode === 'recover') {
+        if (title) title.textContent = 'استعادة رمز الدخول';
+        if (desc) desc.textContent = hasRecovery()
+          ? 'أدخل رمز الاستعادة، ثم اختر رمز دخول جديد.'
+          : 'لا يوجد رمز استعادة مُعدّ. لو تعرف رمز الدخول: سجّل الدخول ثم أضفه من الإعدادات. ولو نسيته: امسح بيانات الموقع لهذا الرابط من المتصفح وأعد الفتح.';
+        show(confirm, true); show(recoveryInput, true); show(recoveryConfirm, false);
+        if (btn) { btn.textContent = 'تعيين رمز جديد والدخول'; btn.disabled = !hasRecovery(); }
+        if (hint) hint.textContent = 'رمز الاستعادة مشترك ولا يتغير عند تغيير رمز الدخول.';
+        if (input) input.placeholder = 'رمز الدخول الجديد (4-12 رقماً)';
+        if (recoveryInput) recoveryInput.placeholder = 'رمز الاستعادة';
+        if (forgotBtn) forgotBtn.textContent = 'العودة لتسجيل الدخول';
       } else {
         if (title) title.textContent = 'لوحة التحكم';
         if (desc) desc.textContent = 'هذه المنطقة مخصصة لإدارة المنيو فقط. أدخل رمز الدخول للمتابعة.';
-        if (confirm) confirm.style.display = 'none';
+        show(confirm, false); show(recoveryInput, false); show(recoveryConfirm, false);
         if (btn) btn.textContent = 'دخول';
         if (hint) hint.textContent = 'رمز الدخول خاص بك، لا تشاركه مع أحد.';
         if (input) input.placeholder = 'رمز الدخول';
+        if (forgotBtn) forgotBtn.textContent = 'نسيت رمز الدخول؟';
       }
+      if (input) input.focus();
     };
-    renderMode();
 
-    const tryLogin = async () => {
-      const until = Number(sessionStorage.getItem('liberta_admin_lock') || 0);
-      if (until > Date.now()) return;
-      const val = (input?.value || '').trim();
-
-      if (setupMode) {
-        const val2 = (confirm?.value || '').trim();
-        const rule = pinRuleError(val);
-        if (rule) { setError(rule); return; }
-        if (val !== val2) { setError('تأكيد الرمز غير مطابق'); return; }
-        localStorage.setItem(PASS_KEY, await pinHash(val, getSalt()));
-        sessionStorage.removeItem('liberta_admin_tries');
-        sessionStorage.removeItem('liberta_admin_lock');
-        setError('');
-        setupMode = false;
-        unlock();
-        return;
-      }
-
-      if (!val) { setError('ادخل رمز الدخول'); return; }
-
-      const ok = await verifyPin(val);
-      if (ok) {
-        sessionStorage.removeItem('liberta_admin_tries');
-        sessionStorage.removeItem('liberta_admin_lock');
-        setError('');
-        unlock();
-        return;
-      }
-
+    const failAttempt = (msg, clearFields = true) => {
       const tries = Number(sessionStorage.getItem('liberta_admin_tries') || 0) + 1;
       sessionStorage.setItem('liberta_admin_tries', String(tries));
-      if (input) { input.value = ''; input.focus(); }
+      if (clearFields && input) { input.value = ''; input.focus(); }
       if (tries >= MAX_TRIES) {
         sessionStorage.setItem('liberta_admin_lock', String(Date.now() + LOCK_MS));
         sessionStorage.setItem('liberta_admin_tries', '0');
-        if (input) input.disabled = true;
-        if (confirm) confirm.disabled = true;
-        if (btn) btn.disabled = true;
+        [input, confirm, recoveryInput, recoveryConfirm, btn].forEach(el => { if (el) el.disabled = true; });
         const tick = () => {
           const left = Number(sessionStorage.getItem('liberta_admin_lock') || 0) - Date.now();
           if (left > 0) {
@@ -191,23 +200,75 @@
             return;
           }
           sessionStorage.removeItem('liberta_admin_lock');
-          if (input) input.disabled = false;
-          if (confirm) confirm.disabled = false;
-          if (btn) btn.disabled = false;
+          [input, confirm, recoveryInput, recoveryConfirm, btn].forEach(el => { if (el) el.disabled = false; });
           setError('');
         };
         tick();
       } else {
-        setError('رمز الدخول غير صحيح (' + (MAX_TRIES - tries) + ' محاولات متبقية)');
+        setError(msg + ' (' + (MAX_TRIES - tries) + ' محاولات متبقية)');
       }
+    };
+
+    const clearLocks = () => {
+      sessionStorage.removeItem('liberta_admin_tries');
+      sessionStorage.removeItem('liberta_admin_lock');
+    };
+
+    const tryLogin = async () => {
+      const until = Number(sessionStorage.getItem('liberta_admin_lock') || 0);
+      if (until > Date.now()) return;
+      const val = (input?.value || '').trim();
+      const val2 = (confirm?.value || '').trim();
+      const rec = (recoveryInput?.value || '').trim();
+
+      if (mode === 'setup') {
+        const r = pinRuleError(val);
+        if (r) { setError(r); return; }
+        if (val !== val2) { setError('تأكيد رمز الدخول غير مطابق'); return; }
+        const rr = recoveryRuleError(rec);
+        if (rr) { setError(rr); return; }
+        if (rec !== (recoveryConfirm?.value || '').trim()) { setError('تأكيد رمز الاستعادة غير مطابق'); return; }
+        const salt = getSalt();
+        localStorage.setItem(PASS_KEY, await pinHash(val, salt));
+        localStorage.setItem(RECOVERY_KEY, await pinHash('rec:' + rec, salt));
+        clearLocks(); setError(''); mode = 'login'; unlock(); return;
+      }
+
+      if (mode === 'recover') {
+        if (!hasRecovery()) { setError('لا يوجد رمز استعادة مُعدّ.'); return; }
+        if (!rec) { setError('ادخل رمز الاستعادة'); return; }
+        const okRec = await verifyRecovery(rec);
+        if (!okRec) { failAttempt('رمز الاستعادة غير صحيح', false); return; }
+        const r = pinRuleError(val);
+        if (r) { setError(r); return; }
+        if (val !== val2) { setError('تأكيد الرمز غير مطابق'); return; }
+        localStorage.setItem(PASS_KEY, await pinHash(val, getSalt()));
+        clearLocks(); setError(''); mode = 'login'; unlock(); return;
+      }
+
+      if (!val) { setError('ادخل رمز الدخول'); return; }
+      if (await verifyPin(val)) { clearLocks(); setError(''); unlock(); return; }
+      failAttempt('رمز الدخول غير صحيح');
     };
 
     btn?.addEventListener('click', tryLogin);
     input?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { if (setupMode) confirm?.focus(); else tryLogin(); }
+      if (e.key === 'Enter') { if (confirm && confirm.style.display !== 'none') confirm.focus(); else tryLogin(); }
     });
     confirm?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
-    input?.focus();
+    recoveryInput?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        if (mode === 'setup') recoveryConfirm?.focus();
+        else confirm?.focus();
+      }
+    });
+    recoveryConfirm?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
+    forgotBtn?.addEventListener('click', () => {
+      if (mode === 'recover') { mode = 'login'; }
+      else if (mode === 'login') { mode = 'recover'; }
+      renderMode();
+    });
+    renderMode();
   }
 
   function init() {
@@ -358,6 +419,21 @@
 
   /* ---------- Global actions ---------- */
   function bindGlobalActions() {
+    const pill = $('syncPill');
+    if (pill) {
+      const stamp = () => {
+        const t = new Date().toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
+        pill.innerHTML = '<i class="fa-solid fa-circle-check"></i> متزامن ' + t;
+        pill.classList.remove('syncing');
+      };
+      stamp();
+      window.addEventListener('liberta:data-changed', () => {
+        pill.classList.add('syncing');
+        pill.innerHTML = '<i class="fa-solid fa-rotate"></i> جارٍ المزامنة...';
+        setTimeout(stamp, 650);
+      });
+    }
+
     $('themeToggleAdmin').addEventListener('click', toggleTheme);
 
     $('adminLogout')?.addEventListener('click', () => {
@@ -1161,6 +1237,14 @@
         if (rule) { showToast(rule, 'error'); return; }
         localStorage.setItem(PASS_KEY, await pinHash(newPin, getSalt()));
         $('setAdminPin').value = '';
+      }
+
+      const newRecovery = ($('setRecoveryCode')?.value || '').trim();
+      if (newRecovery) {
+        const rr = recoveryRuleError(newRecovery);
+        if (rr) { showToast(rr, 'error'); return; }
+        localStorage.setItem(RECOVERY_KEY, await pinHash('rec:' + newRecovery, getSalt()));
+        $('setRecoveryCode').value = '';
       }
       saveData(data);
       syncBrand();
