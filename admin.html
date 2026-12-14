@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#4e240f">
   <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' https: data: blob:; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://api.github.com; media-src 'self' https: data: blob:; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
   <meta http-equiv="Pragma" content="no-cache">
@@ -371,6 +371,32 @@
                   <label class="field-label">رمز الاستعادة (لحالات النسيان)</label>
                   <input type="password" id="setRecoveryCode" class="admin-input" placeholder="اتركه فارغاً للإبقاء على الحالي" autocomplete="new-password">
                   <small class="muted small">استخدمه على شاشة الدخول لاستعادة رمزك لو نسيته.</small>
+                </div>
+
+                <div class="field field-full section-divider-label"><span>النشر التلقائي على GitHub (مزامنة كل الأجهزة)</span></div>
+                <div class="field field-full">
+                  <label class="field-label">تفعيل النشر التلقائي</label>
+                  <select id="ghAutoEnabled" class="admin-input admin-select">
+                    <option value="false">متوقف — التصدير اليدوي فقط</option>
+                    <option value="true">مفعّل — انشر تلقائياً بعد كل حفظ</option>
+                  </select>
+                  <small class="muted small">بعد الـ Commit، GitHub Actions ينشر التحديث خلال دقيقة تقريباً.</small>
+                </div>
+                <div class="field">
+                  <label class="field-label">اسم المستودع (owner/repo)</label>
+                  <input type="text" id="ghRepo" class="admin-input" placeholder="ProHeshamElsayed/cofe">
+                </div>
+                <div class="field">
+                  <label class="field-label">الفرع (Branch)</label>
+                  <input type="text" id="ghBranch" class="admin-input" placeholder="main">
+                </div>
+                <div class="field field-full">
+                  <label class="field-label">GitHub Personal Access Token</label>
+                  <input type="password" id="ghToken" class="admin-input" placeholder="ghp_... أو github_pat_..." autocomplete="off">
+                  <small class="muted small">بيُخزّن في متصفحك فقط. الصلاحية المطلوبة: Contents = Read and write.</small>
+                </div>
+                <div class="field field-full">
+                  <button type="button" class="btn-soft" id="btnPublishNow"><i class="fa-solid fa-cloud-arrow-up"></i> نشر الآن على GitHub</button>
                 </div>
                 <div class="field field-full">
                   <label class="field-label">ملاحظة أمان</label>

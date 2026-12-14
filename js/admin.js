@@ -15,6 +15,10 @@
   /* ---------- Admin access hardening ---------- */
   const PASS_KEY = 'liberta_admin_pin_v3';
   const RECOVERY_KEY = 'liberta_admin_recovery_v1';
+  const GH_ENABLED_KEY = 'liberta_gh_auto';
+  const GH_REPO_KEY = 'liberta_gh_repo';
+  const GH_BRANCH_KEY = 'liberta_gh_branch';
+  const GH_TOKEN_KEY = 'liberta_gh_token';
   const SALT_KEY = 'liberta_admin_salt';
   const SESSION_KEY = 'liberta_admin_auth';
   const SESSION_MS = 30 * 60 * 1000;
@@ -431,6 +435,7 @@
         pill.classList.add('syncing');
         pill.innerHTML = '<i class="fa-solid fa-rotate"></i> جارٍ المزامنة...';
         setTimeout(stamp, 650);
+        if (ghEnabled()) schedulePublish(pill);
       });
       window.addEventListener('liberta:storage-error', () => {
         lastStorageErrorAt = Date.now();
@@ -467,6 +472,7 @@
 
     // publish data (static GitHub Pages workflow)
     $('btnExportPublished')?.addEventListener('click', exportPublishedData);
+    $('btnPublishNow')?.addEventListener('click', () => publishToGithub($('syncPill'), true));
 
     // reset data
     $('btnResetData').addEventListener('click', () => {
@@ -509,6 +515,85 @@
       showToast('تم تصدير الملف — ارفعه مكان js/published-data.js في الجيت هاب', 'success');
     } catch (e) {
       showToast('تعذر تصدير ملف النشر', 'error');
+    }
+  }
+
+  /* ---------- Auto publish to GitHub ---------- */
+  function ghEnabled() { return localStorage.getItem(GH_ENABLED_KEY) === 'true'; }
+
+  function ghSettings() {
+    return {
+      repo: (localStorage.getItem(GH_REPO_KEY) || 'ProHeshamElsayed/cofe').trim(),
+      branch: (localStorage.getItem(GH_BRANCH_KEY) || 'main').trim() || 'main',
+      token: (localStorage.getItem(GH_TOKEN_KEY) || '').trim()
+    };
+  }
+
+  function saveGhSettings(settings) {
+    if ('enabled' in settings) localStorage.setItem(GH_ENABLED_KEY, settings.enabled ? 'true' : 'false');
+    if ('repo' in settings) localStorage.setItem(GH_REPO_KEY, settings.repo.trim());
+    if ('branch' in settings) localStorage.setItem(GH_BRANCH_KEY, (settings.branch.trim() || 'main'));
+    if ('token' in settings && settings.token) localStorage.setItem(GH_TOKEN_KEY, settings.token.trim());
+  }
+
+  let publishTimer = null;
+  function schedulePublish(pill) {
+    clearTimeout(publishTimer);
+    publishTimer = setTimeout(() => publishToGithub(pill, false), 2000);
+  }
+
+  function setPill(pill, html, syncing) {
+    if (!pill) return;
+    pill.innerHTML = html;
+    pill.classList.toggle('syncing', !!syncing);
+  }
+
+  async function publishToGithub(pill, manual) {
+    const s = ghSettings();
+    if (!s.token) {
+      if (manual) showToast('أدخل GitHub Token من الإعدادات أولاً', 'error');
+      return;
+    }
+    if (!/^[\w.\-]+\/[\w.\-]+$/.test(s.repo)) {
+      if (manual) showToast('اسم المستودع غير صحيح (مثال: owner/repo)', 'error');
+      return;
+    }
+    if (manual) setPill(pill, '<i class="fa-solid fa-rotate"></i> جارٍ النشر...', true);
+    try {
+      const api = 'https://api.github.com/repos/' + s.repo + '/contents/js/published-data.js';
+      const headers = {
+        'Authorization': 'Bearer ' + s.token,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      };
+      let sha = null;
+      const current = await fetch(api + '?ref=' + encodeURIComponent(s.branch), { headers });
+      if (current.ok) sha = (await current.json()).sha;
+
+      const content = buildPublishedFile();
+      const body = {
+        message: 'Auto publish menu data',
+        content: btoa(unescape(encodeURIComponent(content))),
+        branch: s.branch
+      };
+      if (sha) body.sha = sha;
+
+      const res = await fetch(api, {
+        method: 'PUT',
+        headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) {
+        const detail = await res.json().catch(() => ({}));
+        throw new Error(detail.message || ('HTTP ' + res.status));
+      }
+      const t = new Date().toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
+      setPill(pill, '<i class="fa-solid fa-cloud-arrow-up"></i> منشور ' + t, false);
+      showToast('تم النشر — التعديلات هتوصل لكل الأجهزة بعد دقيقة', 'success');
+    } catch (e) {
+      setPill(pill, '<i class="fa-solid fa-triangle-exclamation"></i> فشل النشر', false);
+      showToast('فشل النشر: ' + (e && e.message ? e.message : 'خطأ غير معروف'), 'error');
     }
   }
 
@@ -1177,6 +1262,13 @@
 
     const pinEl = document.getElementById('setAdminPin');
     if (pinEl) pinEl.value = '';
+    const recEl = document.getElementById('setRecoveryCode');
+    if (recEl) recEl.value = '';
+    const ghs = ghSettings();
+    if ($('ghAutoEnabled')) $('ghAutoEnabled').value = ghEnabled() ? 'true' : 'false';
+    if ($('ghRepo')) $('ghRepo').value = ghs.repo;
+    if ($('ghBranch')) $('ghBranch').value = ghs.branch;
+    if ($('ghToken')) $('ghToken').value = '';
     setPreview($('logoPreview'), c.logo || 'assets/logo.png', true);
     setPreview($('heroPreview'), c.heroImage || '', true);
   }
@@ -1252,6 +1344,13 @@
         localStorage.setItem(RECOVERY_KEY, await pinHash('rec:' + newRecovery, getSalt()));
         $('setRecoveryCode').value = '';
       }
+      saveGhSettings({
+        enabled: ($('ghAutoEnabled')?.value || 'false') === 'true',
+        repo: ($('ghRepo')?.value || '').trim() || 'ProHeshamElsayed/cofe',
+        branch: ($('ghBranch')?.value || '').trim() || 'main',
+        token: ($('ghToken')?.value || '').trim()
+      });
+
       saveData(data);
       syncBrand();
       renderDashboard();
