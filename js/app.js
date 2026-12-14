@@ -29,6 +29,23 @@
     bindUI();
     initReveal();
     initPopup();
+    initLoader();
+  }
+
+  /* ---------- Loader ---------- */
+  function initLoader() {
+    const loader = $('siteLoader');
+    if (!loader) return;
+    let hidden = false;
+    const hide = () => {
+      if (hidden) return;
+      hidden = true;
+      loader.classList.add('hidden');
+      setTimeout(() => { loader.style.display = 'none'; }, 700);
+    };
+    // أظهر اللودر لفترة قصيرة تسمح بتهيئة الواجهة ثم يختفي بسلاسة.
+    window.addEventListener('load', () => setTimeout(hide, 550));
+    setTimeout(hide, 3500);
   }
 
   /* ---------- Theme ---------- */

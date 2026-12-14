@@ -21,8 +21,42 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Loader — تم إدراجه هنا لضمان ظهوره فوراً قبل تحميل ملفات CSS/JS */
+    .site-loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 45%,#5a2a12 0%,#2a1309 60%,#160a05 100%);transition:opacity .65s ease,visibility .65s ease;overflow:hidden}
+    .site-loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    .site-loader::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 26px,rgba(255,241,212,.025) 26px 27px);pointer-events:none}
+    .loader-glow{position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,83,.28),transparent 68%);filter:blur(12px);animation:loaderPulse 2.4s ease-in-out infinite}
+    .loader-orbit{position:absolute;border-radius:50%;border:1px solid rgba(255,241,212,.12)}
+    .orbit-1{width:240px;height:240px;border-top-color:#f6e7b2;animation:loaderSpin 3.2s linear infinite}
+    .orbit-2{width:300px;height:300px;border-bottom-color:#d4a853;animation:loaderSpin 4.6s linear infinite reverse}
+    .loader-core{position:relative;width:150px;height:150px;display:grid;place-items:center}
+    .loader-logo{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 0 14px rgba(212,168,83,.45));animation:loaderFloat 2.8s ease-in-out infinite}
+    .loader-ring{position:absolute;inset:0;border-radius:50%;border:2px solid transparent;border-inline-start-color:#d4a853;border-inline-end-color:#f6e7b2;animation:loaderSpin 1.8s linear infinite}
+    .loader-text{font-family:'Cairo',sans-serif;font-size:1.1rem;letter-spacing:8px;color:#f6e7b2;font-weight:800;text-shadow:0 2px 18px rgba(212,168,83,.5)}
+    .loader-bar{width:180px;height:4px;border-radius:99px;background:rgba(255,241,212,.14);overflow:hidden}
+    .loader-bar span{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,transparent,#d4a853,#f6e7b2,transparent);animation:loaderBar 1.4s ease-in-out infinite}
+    @keyframes loaderSpin{to{transform:rotate(360deg)}}
+    @keyframes loaderPulse{0%,100%{transform:scale(.92);opacity:.55}50%{transform:scale(1.08);opacity:1}}
+    @keyframes loaderFloat{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+    @keyframes loaderBar{0%{transform:translateX(-120%)}100%{transform:translateX(320%)}}
+    @media (prefers-reduced-motion:reduce){.site-loader *{animation-duration:.01ms!important}}
+  </style>
 </head>
 <body class="theme-dark">
+  <!-- Loader -->
+  <div class="site-loader" id="siteLoader" aria-hidden="true">
+    <div class="loader-orbit orbit-1"></div>
+    <div class="loader-orbit orbit-2"></div>
+    <div class="loader-glow"></div>
+    <div class="loader-core">
+      <img src="assets/logo.png" alt="" class="loader-logo">
+      <div class="loader-ring"></div>
+    </div>
+    <span class="loader-text">ليبيرتا</span>
+    <div class="loader-bar"><span></span></div>
+  </div>
+
   <!-- Ambient background ornaments -->
   <div class="ambient ambient-1"></div>
   <div class="ambient ambient-2"></div>

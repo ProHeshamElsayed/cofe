@@ -519,7 +519,7 @@
       return;
     }
     $('categoriesEmpty').classList.remove('show');
-    tbody.innerHTML = cats.map(c => {
+    tbody.innerHTML = cats.map((c, index) => {
       const count = (data.products || []).filter(p => p.category === c.id).length;
       return `
       <tr>
@@ -528,6 +528,12 @@
         <td><span class="muted">${esc(c.id)}</span></td>
         <td>${count}</td>
         <td>${Number(c.order) || 0}</td>
+        <td>
+          <div class="td-actions">
+            <button class="btn-icon" data-move-cat="${esc(c.id)}" data-dir="up" title="تحريك للأعلى" ${index === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button>
+            <button class="btn-icon" data-move-cat="${esc(c.id)}" data-dir="down" title="تحريك للأسفل" ${index === cats.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-arrow-down"></i></button>
+          </div>
+        </td>
         <td>
           <div class="td-actions">
             <button class="btn-icon" data-edit-cat="${esc(c.id)}" title="تعديل"><i class="fa-solid fa-pen"></i></button>
@@ -539,6 +545,25 @@
 
     qa('[data-edit-cat]', tbody).forEach(btn => btn.addEventListener('click', () => openCategoryForm(btn.dataset.editCat)));
     qa('[data-del-cat]', tbody).forEach(btn => btn.addEventListener('click', () => deleteCategory(btn.dataset.delCat)));
+    qa('[data-move-cat]', tbody).forEach(btn => btn.addEventListener('click', () => moveCategory(btn.dataset.moveCat, btn.dataset.dir)));
+  }
+
+  function moveCategory(id, dir) {
+    const sorted = (data.categories || []).slice().sort((a,b) => (a.order||0)-(b.order||0));
+    const idx = sorted.findIndex(c => c.id === id);
+    const swapWith = dir === 'up' ? idx - 1 : idx + 1;
+    if (idx < 0 || swapWith < 0 || swapWith >= sorted.length) return;
+    const a = sorted[idx];
+    const b = sorted[swapWith];
+    const tmp = a.order;
+    a.order = b.order;
+    b.order = tmp;
+    if (!a.order || !b.order || a.order === b.order) {
+      sorted.forEach((c, i) => { c.order = i + 1; });
+    }
+    saveData(data);
+    refreshAll();
+    showToast('تم تغيير ترتيب القسم', 'success');
   }
 
   function deleteCategory(id) {
@@ -1080,6 +1105,14 @@
 
       const newPin = ($('setAdminPin')?.value || '').trim();
       if (newPin) {
+        if (!/^\d{4,12}$/.test(newPin)) {
+          showToast('رمز الدخول يجب أن يكون 4 إلى 12 رقماً', 'error');
+          return;
+        }
+        if (/^(.)\1+$/.test(newPin) || /^(0123|1234|4321|1111|0000)$/.test(newPin)) {
+          showToast('اختر رمزاً أقل شيوعاً (مثلاً لا تستخدم 1234)', 'error');
+          return;
+        }
         localStorage.setItem(PASS_KEY, await pinHash(newPin, getSalt()));
         $('setAdminPin').value = '';
       }
