@@ -34,18 +34,16 @@
 
   /* ---------- Loader ---------- */
   function initLoader() {
-    const loader = $('siteLoader');
-    if (!loader) return;
-    let hidden = false;
-    const hide = () => {
-      if (hidden) return;
-      hidden = true;
-      loader.classList.add('hidden');
-      setTimeout(() => { loader.style.display = 'none'; }, 700);
-    };
-    // أظهر اللودر لفترة قصيرة تسمح بتهيئة الواجهة ثم يختفي بسلاسة.
-    window.addEventListener('load', () => setTimeout(hide, 550));
-    setTimeout(hide, 3500);
+    // الدالة العامّة في index.html هي المسؤولة عن الإخفاء (ismos حتى لو فشل JS).
+    if (typeof window.__hideLibertaLoader === 'function') {
+      setTimeout(window.__hideLibertaLoader, 350);
+    } else {
+      const loader = $('siteLoader');
+      if (loader) {
+        loader.classList.add('hidden');
+        setTimeout(() => { loader.style.display = 'none'; }, 700);
+      }
+    }
   }
 
   /* ---------- Theme ---------- */
