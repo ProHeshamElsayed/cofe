@@ -579,6 +579,24 @@
   /* ---------- Promo popup ---------- */
   function initPopup() {
     const p = data.popup || {};
+
+    // زر «تصفح المنيو»: يغلق النافذة وينقل الزائر لقسم المنيو بشكل موثوق.
+    const popupBtn = $('popupCta');
+    if (popupBtn) {
+      popupBtn.addEventListener('click', () => {
+        const modalEl = $('promoPopup');
+        const inst = modalEl ? bootstrap.Modal.getInstance(modalEl) : null;
+        if (inst) inst.hide();
+        setTimeout(() => {
+          document.querySelectorAll('.modal-backdrop').forEach(el => el.remove());
+          document.body.classList.remove('modal-open');
+          document.body.style.overflow = '';
+          const menu = $('menu');
+          if (menu) menu.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 260);
+      });
+    }
+
     if (!p.enabled) return;
     const seenKey = 'liberta_popup_seen';
     // show once per session
