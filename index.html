@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="كافيه ليبيرتا - منيو تفاعلي احترافي. اكتشف أجود أنواع القهوة والمشروبات والحلويات.">
   <meta name="theme-color" content="#4e240f">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="منيو ليبيرتا">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' https: data: blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>كافيه ليبيرتا | Liberta Cafe - المنيو</title>
@@ -27,6 +34,9 @@
         <img src="assets/logo.png" alt="Liberta Cafe Logo" class="brand-logo" id="navLogo">
       </a>
       <div class="nav-actions d-flex align-items-center gap-2 order-lg-3">
+        <button class="icon-btn install-btn" id="installAppBtn" aria-label="فتح المنيو كتطبيق" title="فتح المنيو كتطبيق" hidden>
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </button>
         <button class="icon-btn" id="themeToggle" aria-label="تبديل الوضع" title="تبديل الوضع الليلي/النهاري">
           <i class="fa-solid fa-moon"></i>
         </button>
@@ -283,6 +293,44 @@
   <script src="js/published-data.js"></script>
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script>
+    // إتاحة تثبيت المنيو كتطبيق على الأجهزة التي تدعم ذلك.
+    (() => {
+      let deferredPrompt;
+      const installBtn = document.getElementById('installAppBtn');
+      if (!installBtn) return;
+
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+      if (!isStandalone) installBtn.hidden = false;
+
+      window.addEventListener('beforeinstallprompt', (event) => {
+        event.preventDefault();
+        deferredPrompt = event;
+        installBtn.hidden = false;
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          installBtn.hidden = true;
+          return;
+        }
+        alert('من قائمة المشاركة في المتصفح اختر «إضافة إلى الشاشة الرئيسية» لفتح المنيو كتطبيق.');
+      });
+
+      window.addEventListener('appinstalled', () => {
+        installBtn.hidden = true;
+        deferredPrompt = null;
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => navigator.serviceWorker.register('service-worker.js'));
+      }
+    })();
+  </script>
 </body>
 </html>
 

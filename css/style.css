@@ -195,6 +195,10 @@ body.theme-light .main-nav.scrolled {
   color: #4e240f;
   transform: translateY(-2px);
 }
+
+.install-btn {
+  color: var(--gold);
+}
 .nav-toggler {
   width: 46px; height: 42px;
   border: 1px solid var(--line-strong);
