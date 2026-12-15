@@ -341,15 +341,6 @@ window.LIBERTA_PUBLISHED_DATA = {
       "newPrice": 179,
       "image": "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1200&q=90",
       "active": true
-    },
-    {
-      "title": "ضصثضصث",
-      "desc": "ضصث",
-      "oldPrice": 20,
-      "newPrice": 10,
-      "image": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=90",
-      "active": true,
-      "id": "o_25e5dk224sa"
     }
   ],
   "theme": {
@@ -365,5 +356,5 @@ window.LIBERTA_PUBLISHED_DATA = {
       "heroSize": 180
     }
   },
-  "__publishedAt": 1797325334650
+  "__publishedAt": 1797326311620
 };
