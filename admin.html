@@ -20,6 +20,101 @@
 /* ==========================================
    LIBERTA CAFE - ADMIN STYLES
    ========================================== */
+/* ===== Neon Luxury UI v2 ===== */
+:root{
+  --accent:#d4a853;
+  --accent-2:#f6e7b2;
+  --mint:#57d6b4;
+  --rose:#ff8f9c;
+  --bg:#1a0f09;
+  --bg-soft:#23140c;
+  --bg-card:rgba(46,26,15,.78);
+  --bg-card-2:rgba(60,35,20,.72);
+  --line:rgba(212,168,83,.18);
+  --line-strong:rgba(212,168,83,.42);
+  --text:#fff8ee;
+  --text-muted:#c9ab8a;
+  --radius:20px;
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+  --font:'Cairo',system-ui,sans-serif;
+}
+body{background:radial-gradient(circle at 85% -10%,rgba(212,168,83,.14),transparent 42%),radial-gradient(circle at 0% 100%,rgba(87,214,180,.08),transparent 40%),var(--bg)}
+.sidebar{background:linear-gradient(180deg,#23140c 0%,#160c07 100%)!important;border-inline-end:1px solid var(--line)!important}
+.sidebar-brand{padding:22px 18px!important;border-bottom:1px solid var(--line)!important}
+.sidebar-logo{width:54px!important;height:54px!important;filter:drop-shadow(0 0 12px rgba(212,168,83,.35))}
+.sidebar-name{font-weight:900!important;letter-spacing:.2px}
+.sidebar-sub{color:var(--accent)!important;font-size:.72rem!important;letter-spacing:1px}
+.nav-label{color:var(--accent)!important;opacity:.75;font-size:.7rem!important;letter-spacing:1.2px}
+.nav-item{border-radius:14px!important;margin:3px 10px!important;transition:.25s ease!important}
+.nav-item:hover{background:rgba(212,168,83,.10)!important;transform:translateX(3px)}
+.nav-item.active{background:linear-gradient(90deg,rgba(212,168,83,.22),rgba(212,168,83,.05))!important;box-shadow:inset 3px 0 0 var(--accent),0 6px 20px rgba(0,0,0,.2)!important}
+.nav-item.active i{color:var(--accent-2)}
+.topbar{background:rgba(26,15,9,.78)!important;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)!important}
+.topbar-title{font-weight:900!important;background:linear-gradient(90deg,#fff8ee,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.topbar-sub{color:var(--text-muted)!important}
+.topbar-btn{border-radius:13px!important;background:rgba(212,168,83,.08)!important}
+.topbar-btn:hover{background:var(--accent)!important;color:#1a0f09!important}
+.content{background:transparent!important}
+.panel{background:var(--bg-card)!important;backdrop-filter:blur(16px);border:1px solid var(--line)!important;border-radius:var(--radius)!important;box-shadow:var(--shadow)!important}
+.panel-head{border-bottom:1px solid var(--line)!important;padding-bottom:16px!important}
+.panel-title{font-weight:900!important;letter-spacing:.2px}
+.panel-sub{color:var(--text-muted)!important}
+.stat-card{background:linear-gradient(145deg,rgba(212,168,83,.12),rgba(46,26,15,.85))!important;border:1px solid var(--line)!important;border-radius:var(--radius)!important;transition:.3s!important;position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(212,168,83,.18),transparent 70%);top:-50px;left:-40px}
+.stat-card:hover{transform:translateY(-6px)!important;border-color:var(--line-strong)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)!important}
+.stat-value{font-size:2rem!important;font-weight:900!important;background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.stat-ico{background:rgba(212,168,83,.15)!important;color:var(--accent-2)!important;border-radius:14px!important}
+.stat-ico.ico-gold{background:rgba(87,214,180,.13)!important;color:var(--mint)!important}
+.stat-ico.ico-rose{background:rgba(255,143,156,.13)!important;color:var(--rose)!important}
+.stat-ico.ico-green{background:rgba(87,214,180,.13)!important;color:var(--mint)!important}
+.admin-input{background:rgba(26,15,9,.65)!important;border:1px solid var(--line)!important;border-radius:12px!important;color:var(--text)!important;transition:.25s!important}
+.admin-input:focus{border-color:var(--accent)!important;box-shadow:0 0 0 3px rgba(212,168,83,.12)!important;outline:none}
+.admin-select option{background:#23140c!important;color:#fff!important}
+.btn-gold-admin{background:linear-gradient(135deg,var(--accent),var(--accent-2))!important;color:#2a1708!important;border:none!important;border-radius:13px!important;font-weight:900!important;box-shadow:0 10px 25px rgba(212,168,83,.22)!important;transition:.25s!important}
+.btn-gold-admin:hover{transform:translateY(-2px)!important;box-shadow:0 14px 35px rgba(212,168,83,.35)!important}
+.btn-soft{border:1px solid var(--line)!important;border-radius:12px!important;background:rgba(212,168,83,.07)!important;color:var(--accent-2)!important;transition:.25s!important}
+.btn-soft:hover{background:rgba(212,168,83,.18)!important;transform:translateY(-2px)}
+.btn-icon{border-radius:11px!important;background:rgba(212,168,83,.06)!important;transition:.25s!important}
+.btn-icon:hover{background:var(--accent)!important;color:#1a0f09!important;transform:translateY(-2px)}
+.admin-table{color:var(--text)!important}
+.admin-table thead th{color:var(--accent)!important;font-size:.78rem!important;letter-spacing:.5px;border-bottom:1px solid var(--line)!important}
+.admin-table tbody tr{transition:.2s}
+.admin-table tbody tr:hover{background:rgba(212,168,83,.06)!important}
+.admin-table td{border-bottom:1px solid rgba(212,168,83,.08)!important}
+.quick-action{border:1px solid var(--line)!important;border-radius:14px!important;background:rgba(212,168,83,.05)!important;transition:.25s!important}
+.quick-action:hover{background:linear-gradient(135deg,rgba(212,168,83,.18),rgba(87,214,180,.08))!important;border-color:var(--line-strong)!important;transform:translateY(-3px)}
+.status-list li{border-bottom:1px solid rgba(212,168,83,.08)!important}
+.pill{border-radius:99px!important}
+.banner-admin-card,.offer-card{background:var(--bg-card-2)!important;border:1px solid var(--line)!important;border-radius:18px!important;overflow:hidden!important;transition:.3s!important}
+.banner-admin-card:hover,.offer-card:hover{transform:translateY(-5px)!important;border-color:var(--line-strong)!important}
+.admin-modal{background:linear-gradient(160deg,#2a180e,#1a0f09)!important;border:1px solid var(--line)!important;border-radius:22px!important;color:var(--text)!important}
+.admin-modal-header{border-bottom:1px solid var(--line)!important}
+.admin-modal-body{background:transparent!important}
+.sync-pill{border-radius:99px!important}
+/* Distribution bars */
+.dist-bars{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;padding:20px}
+.dist-item{padding:14px 16px;border-radius:16px;background:rgba(212,168,83,.06);border:1px solid var(--line)}
+.dist-top{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--text-muted);margin-bottom:8px}
+.dist-top strong{color:var(--accent-2);font-size:1rem}
+.dist-track{height:8px;border-radius:99px;background:rgba(0,0,0,.3);overflow:hidden}
+.dist-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--mint));transition:width .6s ease}
+/* Auth gate */
+.auth-gate{position:fixed!important;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 30%,rgba(212,168,83,.16),transparent 45%),linear-gradient(160deg,#2a180e,#120906);font-family:var(--font)}
+.auth-card{width:min(100%,430px);padding:38px 30px;text-align:center;border-radius:26px;background:linear-gradient(160deg,rgba(52,31,17,.92),rgba(26,15,9,.94));border:1px solid var(--line-strong);box-shadow:0 30px 80px rgba(0,0,0,.5);backdrop-filter:blur(18px)}
+.auth-logo img{width:92px;height:92px;object-fit:contain;margin:0 auto 14px;filter:drop-shadow(0 0 18px rgba(212,168,83,.4))}
+.auth-kicker{font-size:.7rem;letter-spacing:5px;color:var(--accent);font-weight:800}
+.auth-card h2{margin:8px 0;font-size:1.7rem;font-weight:900;background:linear-gradient(90deg,#fff8ee,var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.auth-card p{color:var(--text-muted);font-size:.9rem;line-height:1.8;margin-bottom:22px}
+.auth-input{width:100%;padding:14px 16px;margin-bottom:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:#fff;font-size:.95rem;outline:none;transition:.25s}
+.auth-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(212,168,83,.12)}
+.auth-input::placeholder{color:#9b7d61}
+.auth-error{display:none;color:var(--rose);font-size:.82rem;font-weight:700;margin-bottom:10px}
+.auth-btn{width:100%;padding:14px;border:none;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#2a1708;font-weight:900;font-size:1rem;cursor:pointer;transition:.25s}
+.auth-btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(212,168,83,.3)}
+.auth-btn:disabled{opacity:.6;cursor:wait;transform:none}
+.auth-foot{margin-top:18px;font-size:.75rem;color:var(--text-muted)}
+.auth-foot i{color:var(--mint);margin-left:5px}
+@media (max-width:576px){.auth-card{padding:28px 20px}}
 :root {
   --bg: #3a1b0d;
   --bg-soft: #45210f;
@@ -852,19 +947,19 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
 </head>
 <body>
   <!-- Access Gate -->
-  <div id="adminGate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#4e240f 0%,#3a1b0d 100%);padding:24px;font-family:'Cairo',sans-serif;">
-    <div style="width:min(100%,440px);background:#fff8ee;border:1px solid rgba(78,36,15,.18);border-radius:24px;padding:32px 24px;box-shadow:0 20px 60px rgba(0,0,0,.28);text-align:center;color:#4e240f;">
-      <img src="assets/logo.png" alt="Liberta" style="width:92px;height:92px;object-fit:contain;border-radius:20px;background:#fff1d4;padding:8px;margin:0 auto 16px;display:block;border:1px solid rgba(78,36,15,.12);">
-      <h2 id="adminGateTitle" style="margin:0 0 8px;font-size:1.6rem;font-weight:900;color:#4e240f;">لوحة التحكم</h2>
-      <p id="adminGateDesc" style="margin:0 0 20px;color:#7a5638;line-height:1.9;font-size:.95rem;">هذه المنطقة مخصصة لإدارة المنيو فقط. أدخل رمز الدخول للمتابعة.</p>
-      <input id="adminPinInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="رمز الدخول" style="width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
-      <input id="adminPinConfirm" type="password" inputmode="numeric" autocomplete="new-password" placeholder="تأكيد رمز الدخول" style="display:none;width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
-      <input id="adminRecoveryInput" type="password" autocomplete="off" placeholder="رمز الاستعادة (للطوارئ)" style="display:none;width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
-      <input id="adminRecoveryConfirm" type="password" autocomplete="off" placeholder="تأكيد رمز الاستعادة" style="display:none;width:100%;padding:14px 16px;border-radius:14px;border:1px solid rgba(78,36,15,.22);background:#fff;font-size:1rem;outline:none;margin-bottom:12px;text-align:center;">
-      <div id="adminGateError" aria-live="polite" style="display:none;color:#b84a4a;font-size:.85rem;margin-bottom:10px;font-weight:700;"></div>
-      <button id="adminGateBtn" style="width:100%;padding:14px 18px;border:none;border-radius:14px;background:#4e240f;color:#fff1d4;font-size:1rem;font-weight:800;cursor:pointer;">دخول</button>
-      <p style="margin:12px 0 0;"><button type="button" id="adminForgotBtn" style="background:none;border:none;color:#8a6a55;font-size:.82rem;font-weight:700;cursor:pointer;text-decoration:underline;">نسيت رمز الدخول؟</button></p>
-      <p id="adminGateHint" style="margin:10px 0 0;color:#8a6a55;font-size:.78rem;line-height:1.8;">رمز الدخول خاص بك، لا تشاركه مع أحد.</p>
+  <div id="adminGate" class="auth-gate">
+    <div class="auth-card">
+      <div class="auth-logo"><img src="assets/logo.png" alt="Liberta"></div>
+      <div class="auth-kicker">LIBERTA CAFE</div>
+      <h2>لوحة التحكم</h2>
+      <p>سجّل الدخول بحساب المسؤول في Firebase لإدارة المنيو.</p>
+      <input id="adminEmail" type="email" autocomplete="username" placeholder="البريد الإلكتروني" class="auth-input">
+      <input id="adminPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" class="auth-input">
+      <textarea id="gateConfig" class="auth-input" rows="4" style="display:none;text-align:right;font-family:monospace;font-size:.78rem" placeholder="الصق firebaseConfig هنا"></textarea>
+      <div id="adminGateError" aria-live="polite" class="auth-error"></div>
+      <button id="adminGateBtn" class="auth-btn"><i class="fa-solid fa-right-to-bracket"></i> دخول آمن</button>
+      <button type="button" id="gateSetupBtn" class="auth-foot" style="background:none;border:none;color:var(--accent);cursor:pointer;font-family:inherit"><i class="fa-solid fa-sliders"></i> إعداد Firebase / تغيير المشروع</button>
+      <div class="auth-foot"><i class="fa-solid fa-shield-halved"></i> محمي بواسطة Firebase Authentication</div>
     </div>
   </div>
 
@@ -898,7 +993,9 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
       </nav>
 
       <div class="sidebar-foot">
-        <button type="button" class="btn-side-preview" id="btnExportPublished" style="margin-bottom:8px;cursor:pointer;font-family:inherit;" title="تصدير بيانات المنيو للنشر على الموقع"><i class="fa-solid fa-file-export"></i> تصدير للنشر</button>
+        <button type="button" class="btn-side-preview" id="btnExportPublished" style="margin-bottom:8px;cursor:pointer;font-family:inherit;" title="تنزيل نسخة احتياطية JSON"><i class="fa-solid fa-download"></i> نسخة احتياطية</button>
+        <button type="button" class="btn-side-preview" id="btnImportBackup" style="margin-bottom:8px;cursor:pointer;font-family:inherit;" title="استيراد نسخة احتياطية"><i class="fa-solid fa-file-import"></i> استيراد نسخة</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
         <a href="index.html" class="btn-side-preview" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> معاينة المنيو</a>
       </div>
     </aside>
@@ -959,7 +1056,18 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
             </div>
           </div>
 
-          <div class="row g-4 mt-1">
+          <div class="panel mt-4" id="distributionPanel">
+            <div class="panel-head">
+              <div>
+                <h2 class="panel-title">توزيع المنيو</h2>
+                <p class="panel-sub">عدد الأصناف في كل قسم — نظرة سريعة على المحتوى</p>
+              </div>
+              <button class="btn-soft" data-goto="categories">إدارة الأقسام</button>
+            </div>
+            <div class="dist-bars" id="categoryBars"></div>
+          </div>
+
+          <div class="row g-4 mt-4">
             <div class="col-lg-7">
               <div class="panel">
                 <div class="panel-head">
@@ -1195,20 +1303,15 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
             </div>
             <form id="settingsForm" class="admin-form">
               <div class="form-grid">
-                <div class="field">
-                  <label class="field-label">رمز دخول لوحة التحكم</label>
-                  <input type="password" id="setAdminPin" class="admin-input" placeholder="اتركه كما هو أو أدخل رمزاً جديداً" autocomplete="new-password">
-                </div>
-                <div class="field">
-                  <label class="field-label">رمز الاستعادة (لحالات النسيان)</label>
-                  <input type="password" id="setRecoveryCode" class="admin-input" placeholder="اتركه فارغاً للإبقاء على الحالي" autocomplete="new-password">
-                  <small class="muted small">استخدمه على شاشة الدخول لاستعادة رمزك لو نسيته.</small>
+                <div class="field field-full">
+                  <label class="field-label">حساب الدخول (Firebase Authentication)</label>
+                  <div class="admin-input" style="display:flex;align-items:center;min-height:48px;background:rgba(255,241,212,.06);color:#eadbc4;line-height:1.8;">تسجيل الدخول بحسابك في Firebase. الصلاحية محمية في قواعد Firestore — لا يوجد رمز محفوظ في المتصفح.</div>
                 </div>
 
                 <div class="field field-full section-divider-label"><span>المزامنة الفورية (Firebase) — الأسهل والأسرع</span></div>
                 <div class="field field-full">
                   <label class="field-label">إعدادات Firebase (الصق الكود من وحدة تحكم Firebase)</label>
-                  <textarea id="fbConfig" class="admin-input" rows="5" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+                  <textarea id="fbConfig" class="admin-input" rows="5" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", appId: "..." };'></textarea>
                   <small class="muted small">بيُخزّن في متصفحك فقط. بعد الحفظ، كل تعديل هيوصل لكل الأجهزة فوراً بدون أي نشر.</small>
                 </div>
                 <div class="field field-full">
@@ -1221,42 +1324,13 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
                   <input type="text" id="fbLinkOut" class="admin-input" readonly placeholder="بعد الحفظ، اضغط «رابط إعداد التابلت» وافتحه على التابلت مرة واحدة">
                 </div>
 
-                <div class="field field-full section-divider-label"><span>النشر التلقائي على GitHub (طريقة بديلة)</span></div>
                 <div class="field field-full">
-                  <label class="field-label">تفعيل النشر التلقائي</label>
-                  <select id="ghAutoEnabled" class="admin-input admin-select">
-                    <option value="false">متوقف — التصدير اليدوي فقط</option>
-                    <option value="true">مفعّل — انشر تلقائياً بعد كل حفظ</option>
-                  </select>
-                  <small class="muted small">بعد الـ Commit، GitHub Actions ينشر التحديث خلال دقيقة تقريباً.</small>
-                </div>
-                <div class="field">
-                  <label class="field-label">اسم المستودع (owner/repo)</label>
-                  <input type="text" id="ghRepo" class="admin-input" placeholder="ProHeshamElsayed/cofe">
-                </div>
-                <div class="field">
-                  <label class="field-label">الفرع (Branch)</label>
-                  <input type="text" id="ghBranch" class="admin-input" placeholder="main">
-                </div>
-                <div class="field field-full">
-                  <label class="field-label">GitHub Personal Access Token</label>
-                  <input type="password" id="ghToken" class="admin-input" placeholder="ghp_... أو github_pat_..." autocomplete="off">
-                  <small class="muted small">بيُخزّن في متصفحك فقط. الصلاحية المطلوبة: Contents = Read and write.</small>
-                  <small class="muted small" style="color:var(--gold)">بعد لصق التوكن: اضغط «حفظ الإعدادات» أولًا، وبعدين «اختبار الاتصال».</small>
-                </div>
-                <div class="field field-full">
-                  <div class="td-actions" style="flex-wrap:wrap">
-                    <button type="button" class="btn-soft" id="btnPublishNow"><i class="fa-solid fa-cloud-arrow-up"></i> نشر الآن على GitHub</button>
-                    <button type="button" class="btn-soft" id="btnTestGithub"><i class="fa-solid fa-plug-circle-check"></i> اختبار الاتصال</button>
-                    <button type="button" class="btn-soft" id="btnCheckPublish"><i class="fa-solid fa-gauge-high"></i> تحقق من النشر</button>
-                  </div>
-                </div>
-                <div class="field field-full">
-                  <div id="ghStatus" class="gh-status" style="padding:14px;border-radius:12px;background:rgba(255,241,212,.06);border:1px solid var(--line);font-size:.85rem;line-height:1.9;color:var(--text-muted);">جارٍ التحقق...</div>
-                </div>
-                <div class="field field-full">
-                  <label class="field-label">ملاحظة أمان</label>
-                  <div class="admin-input" style="display:flex;align-items:center;min-height:48px;background:rgba(255,241,212,0.06);color:#eadbc4;line-height:1.8;">رمز الدخول يُخزّن مشفّراً في المتصفح فقط. الموقع ثابت (Static)، فالحماية أمامية وليست بديلاً عن حماية الاستضافة نفسها. لا تشارك الرمز إلا مع المسؤول.</div>
+                  <label class="field-label">قواعد حماية البيانات (مهمة)</label>
+                  <div class="admin-input" style="display:block;background:rgba(255,241,212,.06);color:#eadbc4;line-height:1.9;font-family:monospace;font-size:.8rem;white-space:pre-wrap;">match /menu/{doc} {
+  allow read: if true;
+  allow write: if request.auth != null;
+}</div>
+                  <small class="muted small">القراءة العامة مسموحة للزوار، والكتابة مقتصرة على حسابك المسجّل في Firebase.</small>
                 </div>
                 <div class="field">
                   <label class="field-label">اسم الكافيه (عربي)</label>
@@ -1454,6 +1528,7 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script>
 /* Liberta Cafe - Firebase realtime sync (compat SDK) */
@@ -1544,7 +1619,7 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
 })();
 
 </script>
-  <script src="js/published-data.js?v=18"></script>
+  <script src="js/published-data.js?v=20"></script>
   <script>
 /* Shared data & storage for Liberta Cafe Menu */
 const STORAGE_KEY = 'liberta_menu_v1';
@@ -1792,270 +1867,93 @@ function escapeHtml(str) {
   const q = (sel, ctx = document) => ctx.querySelector(sel);
   const qa = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-  /* ---------- Admin access hardening ---------- */
-  const PASS_KEY = 'liberta_admin_pin_v3';
-  const RECOVERY_KEY = 'liberta_admin_recovery_v1';
-  const GH_ENABLED_KEY = 'liberta_gh_auto';
-  const GH_REPO_KEY = 'liberta_gh_repo';
-  const GH_BRANCH_KEY = 'liberta_gh_branch';
-  const GH_TOKEN_KEY = 'liberta_gh_token';
-  const GH_STATUS_KEY = 'liberta_gh_status';
-  const GH_PUBLISHED_AT_KEY = 'liberta_gh_published_at';
-  const SALT_KEY = 'liberta_admin_salt';
-  const SESSION_KEY = 'liberta_admin_auth';
-  const SESSION_MS = 30 * 60 * 1000;
-  const MAX_TRIES = 5;
-  const LOCK_MS = 30000;
+  /* ---------- Firebase Auth gate ---------- */
+  let authReady = false;
 
-  function randomId(bytes = 16) {
-    try {
-      const arr = new Uint8Array(bytes);
-      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(arr);
-      else for (let i = 0; i < bytes; i++) arr[i] = Math.floor(Math.random() * 256);
-      return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
-    } catch (e) {
-      return Math.random().toString(36).slice(2) + Date.now().toString(36);
+  function authError(msg) {
+    const el = $('adminGateError');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.style.display = msg ? 'block' : 'none';
+  }
+
+  function showGate(show) {
+    const gate = $('adminGate');
+    const app = $('adminApp');
+    if (gate) gate.style.display = show ? 'flex' : 'none';
+    if (app) app.style.display = show ? 'none' : '';
+  }
+
+  function unlock() {
+    if (authReady) return;
+    authReady = true;
+    showGate(false);
+    init();
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (!window.firebase || !window.firebase.auth || !window.LIBERTA_FB) {
+      authError('ملفات Firebase مش محمّلة — حدّث الصفحة.');
+      return;
     }
-  }
-
-  function getSalt() {
-    let s = localStorage.getItem(SALT_KEY);
-    if (!s) { s = randomId(); localStorage.setItem(SALT_KEY, s); }
-    return s;
-  }
-
-  async function pinHash(pin, salt) {
-    const raw = salt + ':liberta:' + String(pin);
-    try {
-      if (window.crypto && crypto.subtle && window.TextEncoder) {
-        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
-        return 'sha256$' + salt + '$' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-      }
-    } catch (e) { /* fallback below */ }
-    let h = 2166136261;
-    for (let i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
-    return 'fnv$' + salt + '$' + (h >>> 0).toString(16);
-  }
-
-  function safeEqual(a, b) {
-    if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
-    let diff = 0;
-    for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-    return diff === 0;
-  }
-
-  function hasStoredPin() {
-    const stored = localStorage.getItem(PASS_KEY);
-    return !!(stored && /^(sha256|fnv)\$/.test(stored));
-  }
-
-  async function verifyPin(pin) {
-    const stored = localStorage.getItem(PASS_KEY);
-    if (!stored || !/^(sha256|fnv)\$/.test(stored)) return false;
-    return safeEqual(await pinHash(pin, getSalt()), stored);
-  }
-
-  function pinRuleError(pin) {
-    if (!/^\d{4,12}$/.test(pin)) return 'رمز الدخول يجب أن يكون 4 إلى 12 رقماً';
-    if (/^(.)\1+$/.test(pin) || /^(0123|1234|4321|1111|0000|2580|1357)$/.test(pin)) {
-      return 'اختر رمزاً أقل شيوعاً';
+    if (!window.LIBERTA_FB.getConfig()) {
+      authError('افتح الإعدادات وأضف firebaseConfig أولاً — أو افتح رابط إعداد التابلت.');
+      return;
     }
-    return '';
-  }
-
-  function hasRecovery() {
-    const v = localStorage.getItem(RECOVERY_KEY);
-    return !!(v && /^(sha256|fnv)\$/.test(v));
-  }
-
-  async function verifyRecovery(code) {
-    const stored = localStorage.getItem(RECOVERY_KEY);
-    if (!stored || !/^(sha256|fnv)\$/.test(stored)) return false;
-    return safeEqual(await pinHash('rec:' + code, getSalt()), stored);
-  }
-
-  function recoveryRuleError(code) {
-    if (code.length < 6 || code.length > 30) return 'رمز الاستعادة يجب أن يكون 6 إلى 30 حرفاً/رقماً';
-    return '';
-  }
-
-  function sessionValid() {
-    return Number(sessionStorage.getItem(SESSION_KEY) || 0) > Date.now();
-  }
-
-  function startSessionWatch() {
-    ['click', 'keydown', 'pointermove'].forEach((ev) => {
-      document.addEventListener(ev, () => {
-        if (sessionValid()) sessionStorage.setItem(SESSION_KEY, String(Date.now() + SESSION_MS));
-      }, { passive: true });
-    });
-    setInterval(() => {
-      if (sessionValid()) return;
-      sessionStorage.removeItem(SESSION_KEY);
-      location.reload();
-    }, 30000);
-  }
-
-  document.addEventListener('DOMContentLoaded', () => { setupAdminGate(); });
-
-  function setupAdminGate() {
-    const gate = document.getElementById('adminGate');
-    const app = document.getElementById('adminApp');
-    const input = document.getElementById('adminPinInput');
-    const confirm = document.getElementById('adminPinConfirm');
-    const recoveryInput = document.getElementById('adminRecoveryInput');
-    const recoveryConfirm = document.getElementById('adminRecoveryConfirm');
-    const forgotBtn = document.getElementById('adminForgotBtn');
-    const btn = document.getElementById('adminGateBtn');
-    const err = document.getElementById('adminGateError');
-    const title = document.getElementById('adminGateTitle');
-    const desc = document.getElementById('adminGateDesc');
-    const hint = document.getElementById('adminGateHint');
-
-    // setup = أول مرة | login = عادي | recover = نسيت الرمز
-    let mode = !hasStoredPin() ? 'setup' : 'login';
-
-    const unlock = () => {
-      if (gate) gate.style.display = 'none';
-      if (app) app.style.display = '';
-      sessionStorage.setItem(SESSION_KEY, String(Date.now() + SESSION_MS));
-      init();
-      startSessionWatch();
-    };
-
-    if (sessionValid()) { unlock(); return; }
-
-    const setError = (msg) => {
-      if (!err) return;
-      err.textContent = msg;
-      err.style.display = msg ? 'block' : 'none';
-    };
-
-    const show = (el, on) => { if (el) el.style.display = on ? 'block' : 'none'; };
-
-    const renderMode = () => {
-      [input, confirm, recoveryInput, recoveryConfirm].forEach(el => { if (el) { el.value = ''; el.disabled = false; } });
-      setError('');
-      if (btn) btn.disabled = false;
-      if (forgotBtn) forgotBtn.style.display = (mode === 'setup') ? 'none' : '';
-
-      if (mode === 'setup') {
-        if (title) title.textContent = 'إنشاء رمز الدخول';
-        if (desc) desc.textContent = 'مرة واحدة فقط: اختر رمز دخول ورمز استعادة للطوارئ.';
-        show(confirm, true); show(recoveryInput, true); show(recoveryConfirm, true);
-        if (btn) btn.textContent = 'إنشاء رمز والدخول';
-        if (hint) hint.textContent = 'احفظ الرمزين في مكان آمن — رمز الاستعادة يرجّعك لو نسيت الدخول.';
-        if (input) input.placeholder = 'رمز الدخول الجديد (4-12 رقماً)';
-        if (recoveryInput) recoveryInput.placeholder = 'رمز الاستعادة (6-30 حرفاً/رقماً)';
-      } else if (mode === 'recover') {
-        if (title) title.textContent = 'استعادة رمز الدخول';
-        if (desc) desc.textContent = hasRecovery()
-          ? 'أدخل رمز الاستعادة، ثم اختر رمز دخول جديد.'
-          : 'لا يوجد رمز استعادة مُعدّ. لو تعرف رمز الدخول: سجّل الدخول ثم أضفه من الإعدادات. ولو نسيته: امسح بيانات الموقع لهذا الرابط من المتصفح وأعد الفتح.';
-        show(confirm, true); show(recoveryInput, true); show(recoveryConfirm, false);
-        if (btn) { btn.textContent = 'تعيين رمز جديد والدخول'; btn.disabled = !hasRecovery(); }
-        if (hint) hint.textContent = 'رمز الاستعادة مشترك ولا يتغير عند تغيير رمز الدخول.';
-        if (input) input.placeholder = 'رمز الدخول الجديد (4-12 رقماً)';
-        if (recoveryInput) recoveryInput.placeholder = 'رمز الاستعادة';
-        if (forgotBtn) forgotBtn.textContent = 'العودة لتسجيل الدخول';
+    window.LIBERTA_FB.init();
+    firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        authError('');
+        unlock();
       } else {
-        if (title) title.textContent = 'لوحة التحكم';
-        if (desc) desc.textContent = 'هذه المنطقة مخصصة لإدارة المنيو فقط. أدخل رمز الدخول للمتابعة.';
-        show(confirm, false); show(recoveryInput, false); show(recoveryConfirm, false);
-        if (btn) btn.textContent = 'دخول';
-        if (hint) hint.textContent = 'رمز الدخول خاص بك، لا تشاركه مع أحد.';
-        if (input) input.placeholder = 'رمز الدخول';
-        if (forgotBtn) forgotBtn.textContent = 'نسيت رمز الدخول؟';
-      }
-      if (input) input.focus();
-    };
-
-    const failAttempt = (msg, clearFields = true) => {
-      const tries = Number(sessionStorage.getItem('liberta_admin_tries') || 0) + 1;
-      sessionStorage.setItem('liberta_admin_tries', String(tries));
-      if (clearFields && input) { input.value = ''; input.focus(); }
-      if (tries >= MAX_TRIES) {
-        sessionStorage.setItem('liberta_admin_lock', String(Date.now() + LOCK_MS));
-        sessionStorage.setItem('liberta_admin_tries', '0');
-        [input, confirm, recoveryInput, recoveryConfirm, btn].forEach(el => { if (el) el.disabled = true; });
-        const tick = () => {
-          const left = Number(sessionStorage.getItem('liberta_admin_lock') || 0) - Date.now();
-          if (left > 0) {
-            setError('محاولات كتير غلط — حاول تاني بعد ' + Math.ceil(left / 1000) + ' ثانية');
-            setTimeout(tick, 1000);
-            return;
-          }
-          sessionStorage.removeItem('liberta_admin_lock');
-          [input, confirm, recoveryInput, recoveryConfirm, btn].forEach(el => { if (el) el.disabled = false; });
-          setError('');
-        };
-        tick();
-      } else {
-        setError(msg + ' (' + (MAX_TRIES - tries) + ' محاولات متبقية)');
-      }
-    };
-
-    const clearLocks = () => {
-      sessionStorage.removeItem('liberta_admin_tries');
-      sessionStorage.removeItem('liberta_admin_lock');
-    };
-
-    const tryLogin = async () => {
-      const until = Number(sessionStorage.getItem('liberta_admin_lock') || 0);
-      if (until > Date.now()) return;
-      const val = (input?.value || '').trim();
-      const val2 = (confirm?.value || '').trim();
-      const rec = (recoveryInput?.value || '').trim();
-
-      if (mode === 'setup') {
-        const r = pinRuleError(val);
-        if (r) { setError(r); return; }
-        if (val !== val2) { setError('تأكيد رمز الدخول غير مطابق'); return; }
-        const rr = recoveryRuleError(rec);
-        if (rr) { setError(rr); return; }
-        if (rec !== (recoveryConfirm?.value || '').trim()) { setError('تأكيد رمز الاستعادة غير مطابق'); return; }
-        const salt = getSalt();
-        localStorage.setItem(PASS_KEY, await pinHash(val, salt));
-        localStorage.setItem(RECOVERY_KEY, await pinHash('rec:' + rec, salt));
-        clearLocks(); setError(''); mode = 'login'; unlock(); return;
-      }
-
-      if (mode === 'recover') {
-        if (!hasRecovery()) { setError('لا يوجد رمز استعادة مُعدّ.'); return; }
-        if (!rec) { setError('ادخل رمز الاستعادة'); return; }
-        const okRec = await verifyRecovery(rec);
-        if (!okRec) { failAttempt('رمز الاستعادة غير صحيح', false); return; }
-        const r = pinRuleError(val);
-        if (r) { setError(r); return; }
-        if (val !== val2) { setError('تأكيد الرمز غير مطابق'); return; }
-        localStorage.setItem(PASS_KEY, await pinHash(val, getSalt()));
-        clearLocks(); setError(''); mode = 'login'; unlock(); return;
-      }
-
-      if (!val) { setError('ادخل رمز الدخول'); return; }
-      if (await verifyPin(val)) { clearLocks(); setError(''); unlock(); return; }
-      failAttempt('رمز الدخول غير صحيح');
-    };
-
-    btn?.addEventListener('click', tryLogin);
-    input?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { if (confirm && confirm.style.display !== 'none') confirm.focus(); else tryLogin(); }
-    });
-    confirm?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
-    recoveryInput?.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        if (mode === 'setup') recoveryConfirm?.focus();
-        else confirm?.focus();
+        authReady = false;
+        showGate(true);
       }
     });
-    recoveryConfirm?.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryLogin(); });
-    forgotBtn?.addEventListener('click', () => {
-      if (mode === 'recover') { mode = 'login'; }
-      else if (mode === 'login') { mode = 'recover'; }
-      renderMode();
+
+    $('adminGateBtn')?.addEventListener('click', async () => {
+      const email = ($('adminEmail')?.value || '').trim();
+      const password = $('adminPassword')?.value || '';
+      if (!email || !password) { authError('ادخل البريد وكلمة المرور'); return; }
+      const btn = $('adminGateBtn');
+      if (btn) { btn.disabled = true; }
+      authError('');
+      try {
+        await firebase.auth().signInWithEmailAndPassword(email, password);
+      } catch (e) {
+        const msg = (e && e.code === 'auth/invalid-credential') ? 'البريد أو كلمة المرور غلط'
+          : (e && e.message ? e.message : 'تعذر الدخول');
+        authError(msg);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
     });
-    renderMode();
-  }
+
+    $('adminPassword')?.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') $('adminGateBtn')?.click();
+    });
+
+    $('gateSetupBtn')?.addEventListener('click', () => {
+      const box = $('gateConfig');
+      if (!box) return;
+      if (box.style.display === 'none') { box.style.display = 'block'; box.focus(); return; }
+      try {
+        const cfg = parseFirebaseConfig(box.value);
+        if (!cfg.projectId || !cfg.apiKey || !cfg.appId) throw new Error('missing');
+        window.LIBERTA_FB.saveConfig(cfg);
+        window.LIBERTA_FB.init();
+        showToast('تم حفظ إعدادات Firebase — سجّل الدخول الآن', 'success');
+        location.reload();
+      } catch (e) {
+        authError('الكود غير صحيح — الصق firebaseConfig كما هو');
+      }
+    });
+
+    $('adminLogout')?.addEventListener('click', () => {
+      firebase.auth().signOut().catch(() => {});
+    });
+  });
 
   function init() {
     applyTheme();
@@ -2216,9 +2114,20 @@ function escapeHtml(str) {
       window.addEventListener('liberta:data-changed', () => {
         pill.classList.add('syncing');
         pill.innerHTML = '<i class="fa-solid fa-rotate"></i> جارٍ المزامنة...';
-        setTimeout(stamp, 650);
-        if (ghEnabled()) schedulePublish(pill);
-        if (window.LIBERTA_FB && window.LIBERTA_FB.getConfig()) window.LIBERTA_FB.push(data);
+        if (window.LIBERTA_FB && window.LIBERTA_FB.getConfig()) {
+          window.LIBERTA_FB.push(data).then((ok) => {
+            if (ok) {
+              const t = new Date().toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
+              pill.innerHTML = '<i class="fa-solid fa-bolt"></i> مباشر ' + t;
+              pill.classList.remove('syncing');
+            } else {
+              pill.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> فشل المزامنة';
+              pill.classList.remove('syncing');
+            }
+          });
+        } else {
+          setTimeout(stamp, 650);
+        }
       });
       window.addEventListener('liberta:storage-error', () => {
         lastStorageErrorAt = Date.now();
@@ -2230,12 +2139,7 @@ function escapeHtml(str) {
 
     $('themeToggleAdmin').addEventListener('click', toggleTheme);
 
-    $('adminLogout')?.addEventListener('click', () => {
-      sessionStorage.removeItem(SESSION_KEY);
-      sessionStorage.removeItem('liberta_admin_tries');
-      sessionStorage.removeItem('liberta_admin_lock');
-      location.reload();
-    });
+
 
     // quick actions
     $('qaAddProduct').addEventListener('click', () => openProductForm());
@@ -2253,20 +2157,12 @@ function escapeHtml(str) {
     $('productSearch').addEventListener('input', renderProductsTable);
     $('productFilterCategory').addEventListener('change', renderProductsTable);
 
-    // publish data (static GitHub Pages workflow)
-    $('btnExportPublished')?.addEventListener('click', exportPublishedData);
-    $('btnPublishNow')?.addEventListener('click', () => publishToGithub($('syncPill'), true));
-    $('btnTestGithub')?.addEventListener('click', testGithubConnection);
-    $('btnCheckPublish')?.addEventListener('click', () => checkPublishReady(true));
+    // Backup & Firebase
+    $('btnExportPublished')?.addEventListener('click', backupData);
+    $('btnImportBackup')?.addEventListener('click', () => $('importFile')?.click());
+    $('importFile')?.addEventListener('change', importBackup);
     $('fbSave')?.addEventListener('click', saveFirebaseSetup);
     $('fbLinkBtn')?.addEventListener('click', showFirebaseLink);
-    $('ghStatus')?.addEventListener('click', (e) => {
-      if (e.target.closest && e.target.closest('#ghClearToken')) {
-        localStorage.removeItem(GH_TOKEN_KEY);
-        renderGhStatus();
-        showToast('تم مسح التوكن القديم — الصق الجديد واحفظ', 'success');
-      }
-    });
 
     // reset data
     $('btnResetData').addEventListener('click', () => {
@@ -2287,43 +2183,69 @@ function escapeHtml(str) {
     });
   }
 
-  /* ---------- Publish (static hosting) ---------- */
-  function buildPublishedFile() {
-    const payload = deepClone(data);
-    delete payload.__brandPaletteRestored;
-    delete payload.__savedAt;
-    payload.__publishedAt = Date.now();
-    return '/* Liberta Cafe - بيانات منشورة من لوحة التحكم. لا تعدّلها يدوياً. */\n'
-      + 'window.LIBERTA_PUBLISHED_DATA = ' + JSON.stringify(payload, null, 2) + ';\n'
-      //ده بيخلّي أي جهاز (حتى اللي عنده كود قديم) يقرأ أحدث بيانات فور فتح المنيو.
-      + 'try{var p=window.LIBERTA_PUBLISHED_DATA;if(p&&p.__publishedAt&&!/admin\\.html/.test(location.pathname))'
-      + '{var c=JSON.parse(localStorage.getItem("liberta_menu_v1")||"null");'
-      + 'if(!c||(c.__savedAt||0)<p.__publishedAt)localStorage.setItem("liberta_menu_v1",JSON.stringify(p));}}catch(e){}\n';
-  }
-
-  function exportPublishedData() {
+  /* ---------- Backup ---------- */
+  function backupData() {
     try {
-      const blob = new Blob([buildPublishedFile()], { type: 'text/javascript;charset=utf-8' });
+      const payload = deepClone(data);
+      delete payload.__brandPaletteRestored;
+      delete payload.__savedAt;
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'published-data.js';
+      a.download = 'liberta-backup.json';
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast('تم تصدير الملف — ارفعه مكان js/published-data.js في الجيت هاب', 'success');
+      showToast('تم تنزيل نسخة احتياطية JSON', 'success');
     } catch (e) {
-      showToast('تعذر تصدير ملف النشر', 'error');
+      showToast('تعذر إنشاء النسخة الاحتياطية', 'error');
     }
   }
 
+  function importBackup(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.products)) throw new Error('ملف غير صالح');
+        showConfirm('استيراد نسخة احتياطية', 'سيتم استبدال كل البيانات الحالية بالنسخة المستوردة. هل أنت متأكد؟', () => {
+          data = Object.assign(deepClone(DEFAULT_DATA), parsed);
+          if (typeof normalizeTheme === 'function') data.theme = normalizeTheme(data.theme);
+          saveData(data);
+          applyTheme();
+          refreshAll();
+          showToast('تم استيراد النسخة بنجاح', 'success');
+        }, 'استيراد');
+      } catch (e) {
+        showToast('الملف مش نسخة احتياطية صحيحة', 'error');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
   /* ---------- Firebase realtime sync ---------- */
+  function parseFirebaseConfig(raw) {
+    let s = String(raw || '').trim();
+    // Firebase بيعطي: const firebaseConfig = { apiKey: "...", ... };
+    s = s.replace(/^(?:const|let|var)?\s*firebaseConfig\s*=\s*/i, '').trim();
+    const start = s.indexOf('{');
+    const end = s.lastIndexOf('}');
+    if (start < 0 || end <= start) throw new Error('مفيش كود config');
+    const body = s.slice(start, end + 1);
+    try { return JSON.parse(body); } catch (e) { /* js object literal */ }
+    return Function('return (' + body + ')')();
+  }
+
   async function saveFirebaseSetup() {
     const raw = ($('fbConfig')?.value || '').trim();
     if (!raw) { showToast('الصق إعدادات Firebase أولاً', 'error'); return; }
     let cfg;
-    try { cfg = JSON.parse(raw); } catch (e) { showToast('الكود مش JSON صحيح', 'error'); return; }
+    try { cfg = parseFirebaseConfig(raw); } catch (e) { showToast('الكود مش صحيح — الصقه كما هو من Firebase', 'error'); return; }
     if (!cfg.apiKey || !cfg.projectId || !cfg.appId) {
       showToast('الكود ناقص: apiKey / projectId / appId', 'error'); return;
     }
@@ -2347,192 +2269,6 @@ function escapeHtml(str) {
     const link = window.LIBERTA_FB.setupLink();
     if (out) { out.value = link; out.focus(); out.select(); }
     showToast('افتح الرابط ده على التابلت مرة واحدة', 'success');
-  }
-
-  /* ---------- Auto publish to GitHub ---------- */
-  function ghEnabled() { return localStorage.getItem(GH_ENABLED_KEY) === 'true'; }
-
-  function normalizeRepo(value) {
-    let v = String(value || '').trim();
-    if (!v) return 'ProHeshamElsayed/cofe';
-    // لو المستخدم لصق رابط GitHub كامل، استخرج منه owner/repo.
-    const m = v.match(/github\.com\/([^\/\s]+\/[^\/\s#?]+)/i);
-    if (m) v = m[1];
-    v = v.replace(/\.git\/?$/i, '').replace(/\/$/, '').trim();
-    return /^[\w.\-]+\/[\w.\-]+$/.test(v) ? v : 'ProHeshamElsayed/cofe';
-  }
-
-  function ghSettings() {
-    return {
-      repo: normalizeRepo(localStorage.getItem(GH_REPO_KEY)),
-      branch: (localStorage.getItem(GH_BRANCH_KEY) || 'main').trim() || 'main',
-      token: (localStorage.getItem(GH_TOKEN_KEY) || '').trim().replace(/\s+/g, '')
-    };
-  }
-
-  function saveGhSettings(settings) {
-    if ('enabled' in settings) localStorage.setItem(GH_ENABLED_KEY, settings.enabled ? 'true' : 'false');
-    if ('repo' in settings) localStorage.setItem(GH_REPO_KEY, normalizeRepo(settings.repo));
-    if ('branch' in settings) localStorage.setItem(GH_BRANCH_KEY, (settings.branch.trim() || 'main'));
-    if ('token' in settings && settings.token) localStorage.setItem(GH_TOKEN_KEY, settings.token.trim());
-  }
-
-  let publishTimer = null;
-  function schedulePublish(pill) {
-    clearTimeout(publishTimer);
-    publishTimer = setTimeout(() => publishToGithub(pill, false), 2000);
-  }
-
-  function setPill(pill, html, syncing) {
-    if (!pill) return;
-    pill.innerHTML = html;
-    pill.classList.toggle('syncing', !!syncing);
-  }
-
-  async function publishToGithub(pill, manual) {
-    const s = ghSettings();
-    if (!s.token) {
-      if (manual) showToast('أدخل GitHub Token من الإعدادات أولاً', 'error');
-      return;
-    }
-    if (!/^[\w.\-]+\/[\w.\-]+$/.test(s.repo)) {
-      if (manual) showToast('اسم المستودع غير صحيح (مثال: owner/repo)', 'error');
-      return;
-    }
-    if (manual) setPill(pill, '<i class="fa-solid fa-rotate"></i> جارٍ النشر...', true);
-    try {
-      const api = 'https://api.github.com/repos/' + s.repo + '/contents/js/published-data.js';
-      const headers = {
-        'Authorization': 'Bearer ' + s.token,
-        'Accept': 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28'
-      };
-      let sha = null;
-      const current = await fetch(api + '?ref=' + encodeURIComponent(s.branch), { headers });
-      if (current.ok) sha = (await current.json()).sha;
-
-      const content = buildPublishedFile();
-      const body = {
-        message: 'Auto publish menu data',
-        content: btoa(unescape(encodeURIComponent(content))),
-        branch: s.branch
-      };
-      if (sha) body.sha = sha;
-
-      const res = await fetch(api, {
-        method: 'PUT',
-        headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
-        body: JSON.stringify(body)
-      });
-
-      if (!res.ok) {
-        const detail = await res.json().catch(() => ({}));
-        throw new Error(detail.message || ('HTTP ' + res.status));
-      }
-      const t = new Date().toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
-      const stamp = (content.match(/__publishedAt"\s*:\s*(\d+)/) || [])[1];
-      if (stamp) {
-        try { localStorage.setItem(GH_PUBLISHED_AT_KEY, stamp); } catch (e) {}
-      }
-      setPill(pill, '<i class="fa-solid fa-cloud-arrow-up"></i> منشور ' + t + ' · جارٍ التحقق', true);
-      setGhStatus('آخر نشر ناجح: ' + t + ' — بنفحص جاهزية الموقع تلقائياً...', true);
-      showToast('تم النشر — هقول لك لما يبقى جاهز', 'success');
-      checkPublishReady(false);
-    } catch (e) {
-      const msg = e && e.message ? e.message : 'خطأ غير معروف';
-      setPill(pill, '<i class="fa-solid fa-triangle-exclamation"></i> فشل النشر', false);
-      setGhStatus('فشل النشر: ' + msg, false);
-      showToast('فشل النشر: ' + msg, 'error');
-    }
-  }
-
-  let publishCheckTimer = null;
-  async function checkPublishReady(manual) {
-    const expected = Number(localStorage.getItem(GH_PUBLISHED_AT_KEY) || 0);
-    const pill = $('syncPill');
-    if (!expected) {
-      if (manual) showToast('انشر أولاً عشان أقدر أتحقق', 'error');
-      return false;
-    }
-    try {
-      const res = await fetch('https://proheshamelsayed.github.io/cofe/js/published-data.js?check=' + Date.now(), { cache: 'no-store' });
-      const text = await res.text();
-      const live = Number((text.match(/__publishedAt"\s*:\s*(\d+)/) || [])[1] || 0);
-      if (live >= expected) {
-        if (publishCheckTimer) { clearInterval(publishCheckTimer); publishCheckTimer = null; }
-        setPill(pill, '<i class="fa-solid fa-circle-check"></i> جاهز دلوقتي', false);
-        setGhStatus('الموقع محدّث وجاهز على كل الأجهزة ✓', true);
-        showToast('جاهز دلوقتي — افتح التطبيق على التابلت', 'success');
-        return true;
-      }
-    } catch (e) { /* شبكة/كاش — حاول تاني */ }
-
-    if (manual) {
-      setPill(pill, '<i class="fa-solid fa-rotate"></i> لسه بيحدّث...', true);
-      showToast('لسه بيحدّث — جرّب تاني بعد شوية', 'error');
-    }
-    if (!publishCheckTimer) {
-      let tries = 0;
-      publishCheckTimer = setInterval(async () => {
-        tries++;
-        const ok = await checkPublishReady(false);
-        if (ok || tries >= 24) {
-          clearInterval(publishCheckTimer);
-          publishCheckTimer = null;
-          if (tries >= 24 && !ok) {
-            setPill(pill, '<i class="fa-solid fa-triangle-exclamation"></i> تأخّر النشر', false);
-            setGhStatus('النشر اتأخر — جرّب «نشر الآن» تاني أو «تحقق من النشر»', false);
-          }
-        }
-      }, 4000);
-    }
-    return false;
-  }
-
-  function setGhStatus(msg, ok) {
-    try { localStorage.setItem(GH_STATUS_KEY, JSON.stringify({ msg, ok, at: Date.now() })); } catch (e) {}
-    renderGhStatus();
-  }
-
-  function renderGhStatus() {
-    const box = $('ghStatus');
-    if (!box) return;
-    const s = ghSettings();
-    let last = null;
-    try { last = JSON.parse(localStorage.getItem(GH_STATUS_KEY) || 'null'); } catch (e) {}
-    const rows = [
-      'الحالة: <strong style="color:' + (ghEnabled() ? 'var(--success)' : 'var(--text-muted)') + '">' + (ghEnabled() ? 'النشر التلقائي مفعّل' : 'متوقف') + '</strong>',
-      'المستودع: ' + esc(s.repo),
-      'الفرع: ' + esc(s.branch),
-      'Token: ' + (s.token
-        ? '<span style="color:var(--success)">محفوظ ✓ (' + esc(s.token.slice(0, 7) + '***' + s.token.slice(-4)) + ')</span> <button type="button" id="ghClearToken" class="btn-icon" style="width:26px;height:26px;font-size:.7rem;vertical-align:middle" title="مسح التوكن"><i class="fa-solid fa-xmark"></i></button>'
-        : '<span style="color:#e08a8a">غير موجود ✗</span>')
-    ];
-    if (last && last.msg) rows.push('آخر نتيجة: <span style="color:' + (last.ok ? 'var(--success)' : '#e08a8a') + '">' + esc(last.msg) + '</span>');
-    box.innerHTML = rows.join('<br>');
-  }
-
-  async function testGithubConnection() {
-    const s = ghSettings();
-    if (!s.token) { setGhStatus('أدخل التوكن أولاً ثم اضغط حفظ الإعدادات.', false); return; }
-    try {
-      const res = await fetch('https://api.github.com/repos/' + s.repo, {
-        headers: { 'Authorization': 'Bearer ' + s.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        if (res.status === 401) throw new Error('التوكن غير صالح (Bad credentials) — اعمل توكن جديد');
-        if (res.status === 403) throw new Error('التوكن موجود بس صلاحيته غير كافية — اختار Contents: Read and write');
-        if (res.status === 404) throw new Error('المستودع مش موجود أو التوكن ما بيوصلهوش — تأكد من cofe');
-        throw new Error(body.message || ('HTTP ' + res.status));
-      }
-      setGhStatus('الاتصال ناجح — الصلاحيات كافية، جرّب «نشر الآن».', true);
-      showToast('الاتصال بـ GitHub شغال ✓', 'success');
-    } catch (e) {
-      const msg = e && e.message ? e.message : 'خطأ غير معروف';
-      setGhStatus('فشل الاتصال: ' + msg, false);
-      showToast('فشل الاتصال: ' + msg, 'error');
-    }
   }
 
   function refreshAll() {
@@ -2575,6 +2311,19 @@ function escapeHtml(str) {
     $('statCategoriesCount').textContent = categories.length;
     $('statOffersCount').textContent = offers.length;
     $('statBannersCount').textContent = banners.length;
+
+    // distribution bars
+    const bars = $('categoryBars');
+    if (bars) {
+      const max = Math.max(1, ...categories.map(c => products.filter(p => p.category === c.id).length));
+      bars.innerHTML = categories.slice().sort((a,b)=>(a.order||0)-(b.order||0)).map(c => {
+        const count = products.filter(p => p.category === c.id).length;
+        return `<div class="dist-item">
+          <div class="dist-top"><span><i class="fa-solid ${esc(c.icon||'fa-mug-hot')}"></i> ${esc(c.name)}</span><strong>${count}</strong></div>
+          <div class="dist-track"><div class="dist-fill" style="width:${Math.round(count/max*100)}%"></div></div>
+        </div>`;
+      }).join('') || '<div class="muted" style="padding:20px">لا توجد أقسام بعد</div>';
+    }
 
     // recent products
     const recent = products.slice(-6).reverse();
@@ -2645,6 +2394,7 @@ function escapeHtml(str) {
         <td>${p.available !== false ? '<span class="pill pill-green">متاح</span>' : '<span class="pill pill-gray">مخفي</span>'}</td>
         <td>
           <div class="td-actions">
+            <button class="btn-icon" data-toggle-product="${esc(p.id)}" title="${p.available === false ? 'إظهار' : 'إخفاء'}"><i class="fa-solid ${p.available === false ? 'fa-eye' : 'fa-eye-slash'}"></i></button>
             <button class="btn-icon" data-edit-product="${esc(p.id)}" title="تعديل"><i class="fa-solid fa-pen"></i></button>
             <button class="btn-icon danger" data-del-product="${esc(p.id)}" title="حذف"><i class="fa-solid fa-trash"></i></button>
           </div>
@@ -2652,6 +2402,14 @@ function escapeHtml(str) {
       </tr>
     `).join('');
 
+    qa('[data-toggle-product]', tbody).forEach(btn => btn.addEventListener('click', () => {
+      const item = (data.products || []).find(x => x.id === btn.dataset.toggleProduct);
+      if (!item) return;
+      item.available = item.available === false;
+      saveData(data);
+      refreshAll();
+      showToast(item.available ? 'تم إظهار المنتج' : 'تم إخفاء المنتج', 'success');
+    }));
     qa('[data-edit-product]', tbody).forEach(btn => btn.addEventListener('click', () => openProductForm(btn.dataset.editProduct)));
     qa('[data-del-product]', tbody).forEach(btn => btn.addEventListener('click', () => deleteProduct(btn.dataset.delProduct)));
   }
@@ -3198,20 +2956,10 @@ function escapeHtml(str) {
     if ($('setLogoNavSize')) $('setLogoNavSize').value = (t.logo && t.logo.navSize) || 72;
     if ($('setLogoHeroSize')) $('setLogoHeroSize').value = (t.logo && t.logo.heroSize) || 180;
 
-    const pinEl = document.getElementById('setAdminPin');
-    if (pinEl) pinEl.value = '';
-    const recEl = document.getElementById('setRecoveryCode');
-    if (recEl) recEl.value = '';
-    const ghs = ghSettings();
-    if ($('ghAutoEnabled')) $('ghAutoEnabled').value = ghEnabled() ? 'true' : 'false';
-    if ($('ghRepo')) $('ghRepo').value = ghs.repo;
-    if ($('ghBranch')) $('ghBranch').value = ghs.branch;
-    if ($('ghToken')) $('ghToken').value = '';
     if ($('fbConfig') && window.LIBERTA_FB) {
       const cfg = window.LIBERTA_FB.getConfig();
       $('fbConfig').value = cfg ? JSON.stringify(cfg, null, 2) : '';
     }
-    renderGhStatus();
     setPreview($('logoPreview'), c.logo || 'assets/logo.png', true);
     setPreview($('heroPreview'), c.heroImage || '', true);
   }
@@ -3271,28 +3019,6 @@ function escapeHtml(str) {
         }
       });
       if (typeof normalizeTheme === 'function') data.theme = normalizeTheme(data.theme);
-
-      const newPin = ($('setAdminPin')?.value || '').trim();
-      if (newPin) {
-        const rule = pinRuleError(newPin);
-        if (rule) { showToast(rule, 'error'); return; }
-        localStorage.setItem(PASS_KEY, await pinHash(newPin, getSalt()));
-        $('setAdminPin').value = '';
-      }
-
-      const newRecovery = ($('setRecoveryCode')?.value || '').trim();
-      if (newRecovery) {
-        const rr = recoveryRuleError(newRecovery);
-        if (rr) { showToast(rr, 'error'); return; }
-        localStorage.setItem(RECOVERY_KEY, await pinHash('rec:' + newRecovery, getSalt()));
-        $('setRecoveryCode').value = '';
-      }
-      saveGhSettings({
-        enabled: ($('ghAutoEnabled')?.value || 'false') === 'true',
-        repo: ($('ghRepo')?.value || '').trim() || 'ProHeshamElsayed/cofe',
-        branch: ($('ghBranch')?.value || '').trim() || 'main',
-        token: ($('ghToken')?.value || '').trim()
-      });
 
       saveData(data);
       syncBrand();
