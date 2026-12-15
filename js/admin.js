@@ -523,17 +523,27 @@
   /* ---------- Auto publish to GitHub ---------- */
   function ghEnabled() { return localStorage.getItem(GH_ENABLED_KEY) === 'true'; }
 
+  function normalizeRepo(value) {
+    let v = String(value || '').trim();
+    if (!v) return 'ProHeshamElsayed/cofe';
+    // لو المستخدم لصق رابط GitHub كامل، استخرج منه owner/repo.
+    const m = v.match(/github\.com\/([^\/\s]+\/[^\/\s#?]+)/i);
+    if (m) v = m[1];
+    v = v.replace(/\.git\/?$/i, '').replace(/\/$/, '').trim();
+    return /^[\w.\-]+\/[\w.\-]+$/.test(v) ? v : 'ProHeshamElsayed/cofe';
+  }
+
   function ghSettings() {
     return {
-      repo: (localStorage.getItem(GH_REPO_KEY) || 'ProHeshamElsayed/cofe').trim(),
+      repo: normalizeRepo(localStorage.getItem(GH_REPO_KEY)),
       branch: (localStorage.getItem(GH_BRANCH_KEY) || 'main').trim() || 'main',
-      token: (localStorage.getItem(GH_TOKEN_KEY) || '').trim()
+      token: (localStorage.getItem(GH_TOKEN_KEY) || '').trim().replace(/\s+/g, '')
     };
   }
 
   function saveGhSettings(settings) {
     if ('enabled' in settings) localStorage.setItem(GH_ENABLED_KEY, settings.enabled ? 'true' : 'false');
-    if ('repo' in settings) localStorage.setItem(GH_REPO_KEY, settings.repo.trim());
+    if ('repo' in settings) localStorage.setItem(GH_REPO_KEY, normalizeRepo(settings.repo));
     if ('branch' in settings) localStorage.setItem(GH_BRANCH_KEY, (settings.branch.trim() || 'main'));
     if ('token' in settings && settings.token) localStorage.setItem(GH_TOKEN_KEY, settings.token.trim());
   }
@@ -631,7 +641,12 @@
         headers: { 'Authorization': 'Bearer ' + s.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
       });
       const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.message || ('HTTP ' + res.status));
+      if (!res.ok) {
+        if (res.status === 401) throw new Error('التوكن غير صالح (Bad credentials) — اعمل توكن جديد');
+        if (res.status === 403) throw new Error('التوكن موجود بس صلاحيته غير كافية — اختار Contents: Read and write');
+        if (res.status === 404) throw new Error('المستودع مش موجود أو التوكن ما بيوصلهوش — تأكد من cofe');
+        throw new Error(body.message || ('HTTP ' + res.status));
+      }
       setGhStatus('الاتصال ناجح — الصلاحيات كافية، جرّب «نشر الآن».', true);
       showToast('الاتصال بـ GitHub شغال ✓', 'success');
     } catch (e) {
