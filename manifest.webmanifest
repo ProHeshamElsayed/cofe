@@ -4,7 +4,7 @@
   "description": "المنيو التفاعلي لكافيه ليبيرتا",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./index.html?v=17",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",

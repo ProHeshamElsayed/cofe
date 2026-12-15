@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest?v=17">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
   <link rel="apple-touch-icon" href="assets/icon-192.png">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; media-src 'self' https: data: blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https: blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://www.gstatic.com; connect-src 'self' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://firestore.googleapis.com https://*.googleapis.com; media-src 'self' https: data: blob:; base-uri 'self'; object-src 'none'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>كافيه ليبيرتا | Liberta Cafe - المنيو</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1875,6 +1875,97 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
   <button class="back-to-top" id="backToTop" aria-label="للأعلى"><i class="fa-solid fa-arrow-up"></i></button>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+/* Liberta Cafe - Firebase realtime sync (compat SDK) */
+(function () {
+  'use strict';
+  var CFG_KEY = 'liberta_firebase_config';
+  var COLLECTION = 'menu';
+  var DOC = 'main';
+  var app = null, db = null, unsub = null;
+
+  function getConfig() {
+    try { return JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); }
+    catch (e) { return null; }
+  }
+
+  function saveConfig(cfg) {
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  }
+
+  function init() {
+    if (!window.firebase) return false;
+    if (!getConfig()) return false;
+    if (app) return true;
+    try {
+      app = firebase.initializeApp(getConfig(), 'liberta');
+      db = app.firestore();
+      return true;
+    } catch (e) {
+      console.warn('Firebase init failed', e);
+      return false;
+    }
+  }
+
+  function push(data) {
+    if (!init()) return Promise.resolve(false);
+    try {
+      var payload = Object.assign({}, data, { __cloudAt: Date.now() });
+      delete payload.__savedAt;
+      return db.collection(COLLECTION).doc(DOC).set(payload).then(function () { return true; })
+        .catch(function (e) { console.warn('Firebase push failed', e); return false; });
+    } catch (e) {
+      return Promise.resolve(false);
+    }
+  }
+
+  function watch(onData) {
+    if (!init()) return;
+    if (unsub) { unsub(); unsub = null; }
+    try {
+      unsub = db.collection(COLLECTION).doc(DOC).onSnapshot(function (snap) {
+        if (snap.exists) onData(snap.data());
+      }, function (e) { console.warn('Firebase watch failed', e); });
+    } catch (e) { console.warn('Firebase watch failed', e); }
+  }
+
+  function setupLink() {
+    var cfg = getConfig();
+    if (!cfg) return '';
+    var encoded = btoa(unescape(encodeURIComponent(JSON.stringify(cfg))));
+    return location.origin + location.pathname + '?fbsetup=' + encodeURIComponent(encoded);
+  }
+
+  function consumeSetup() {
+    var m = location.search.match(/[?&]fbsetup=([^&]+)/);
+    if (!m) return false;
+    try {
+      var cfg = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+      if (!cfg || !cfg.projectId) return false;
+      saveConfig(cfg);
+      history.replaceState({}, '', location.pathname);
+      return true;
+    } catch (e) {
+      console.warn('Firebase setup link invalid', e);
+      return false;
+    }
+  }
+
+  window.LIBERTA_FB = {
+    getConfig: getConfig,
+    saveConfig: saveConfig,
+    init: init,
+    push: push,
+    watch: watch,
+    setupLink: setupLink,
+    consumeSetup: consumeSetup,
+    KEY: CFG_KEY
+  };
+})();
+
+</script>
     <script>
 function libertaBoot(){
 /* Shared data & storage for Liberta Cafe Menu */
@@ -2165,6 +2256,20 @@ function escapeHtml(str) {
       renderAbout();
     };
 
+    window.libertaSync = sync;
+
+    // Firebase لايف: أي تعديل في اللوحة بيوصل هنا فوراً بدون نشر أو رفع.
+    if (window.LIBERTA_FB) {
+      window.LIBERTA_FB.consumeSetup();
+      window.LIBERTA_FB.watch((cloud) => {
+        if (!cloud) return;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(Object.assign({}, cloud, { __savedAt: Date.now() })));
+        } catch (e) {}
+        sync();
+      });
+    }
+
     window.addEventListener('liberta:data-changed', sync);
     window.addEventListener('storage', (e) => { if (!e.key || e.key === STORAGE_KEY) sync(); });
     if (typeof BroadcastChannel !== 'undefined') {
@@ -2173,9 +2278,19 @@ function escapeHtml(str) {
         channel.onmessage = (e) => { if (e.data && e.data.type === 'data-changed') sync(); };
       } catch (e) { /* تجاهل */ }
     }
-    // رجوع للتبويب بعد تعديل في لوحة التحكم
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) sync(); });
-    window.addEventListener('focus', sync);
+    // التطبيق المثبّت بيرجع من الخلفية بدون إعادة تحميل — نقرأ ملف البيانات من جديد.
+    let lastFetch = 0;
+    const refreshPublished = () => {
+      if (document.hidden || Date.now() - lastFetch < 4000) return;
+      lastFetch = Date.now();
+      const s = document.createElement('script');
+      s.src = 'js/published-data.js?t=' + Date.now();
+      s.onload = () => { sync(); };
+      document.head.appendChild(s);
+    };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshPublished(); });
+    window.addEventListener('pageshow', refreshPublished);
+    window.addEventListener('focus', refreshPublished);
   }
 
   /* ---------- Loader ---------- */
