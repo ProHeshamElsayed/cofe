@@ -350,5 +350,6 @@ window.LIBERTA_PUBLISHED_DATA = {
       "heroSize": 180
     }
   },
-  "__publishedAt": 1797326494418
+  "__publishedAt": 1797326673496
 };
+try{var p=window.LIBERTA_PUBLISHED_DATA;if(p&&p.__publishedAt&&!/admin\.html/.test(location.pathname)){var c=JSON.parse(localStorage.getItem("liberta_menu_v1")||"null");if(!c||(c.__savedAt||0)<p.__publishedAt)localStorage.setItem("liberta_menu_v1",JSON.stringify(p));}}catch(e){}
