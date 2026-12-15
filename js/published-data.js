@@ -354,5 +354,5 @@ window.LIBERTA_PUBLISHED_DATA = {
       "heroSize": 180
     }
   },
-  "__publishedAt": 1797324808867
+  "__publishedAt": 1797324832823
 };
