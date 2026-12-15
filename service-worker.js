@@ -1,4 +1,4 @@
-const CACHE_NAME = 'liberta-menu-v3';
+const CACHE_NAME = 'liberta-menu-v4';
 const APP_SHELL = [
   './',
   './index.html',
@@ -35,7 +35,8 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET' || !event.request.url.startsWith(self.location.origin)) return;
   // استراتيجية Network-first: خد النسخة الجديدة من السيرفر دايمًا، والكاش للطوارئ بس.
   event.respondWith(
-    fetch(event.request)
+    // تجاهل كاش HTTP عشان ملفات published-data.js تظهر فوراً بعد النشر.
+    fetch(event.request, { cache: 'no-store' })
       .then((response) => {
         if (response && response.status === 200) {
           const copy = response.clone();

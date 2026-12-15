@@ -506,6 +506,8 @@
   function buildPublishedFile() {
     const payload = deepClone(data);
     delete payload.__brandPaletteRestored;
+    delete payload.__savedAt;
+    payload.__publishedAt = Date.now();
     return '/* Liberta Cafe - بيانات منشورة من لوحة التحكم. لا تعدّلها يدوياً. */\n'
       + 'window.LIBERTA_PUBLISHED_DATA = ' + JSON.stringify(payload, null, 2) + ';\n';
   }

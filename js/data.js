@@ -119,6 +119,8 @@ function deepClone(obj){ return JSON.parse(JSON.stringify(obj)); }
     const normalizedTheme = p.theme ? normalizeTheme(p.theme) : DEFAULT_DATA.theme;
     Object.assign(DEFAULT_DATA, deepClone(p));
     DEFAULT_DATA.theme = normalizedTheme;
+    // علامة وقت النشر: بتستخدم عشان نقارنها بنسخة المتصفح في loadData().
+    if (!DEFAULT_DATA.__publishedAt && p.__publishedAt) DEFAULT_DATA.__publishedAt = p.__publishedAt;
   } catch (e) {
     console.warn('Published data could not be applied', e);
   }
@@ -145,6 +147,14 @@ function loadData() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return deepClone(DEFAULT_DATA);
     const parsed = JSON.parse(raw);
+    // لو النسخة المنشورة أحدث من المحفوظة محلياً، اعتبر المنشورة هي المصدر (ده بيصلح التابلت اللي عنده كاش قديم).
+    const publishedAt = Number(DEFAULT_DATA.__publishedAt || 0);
+    const savedAt = Number(parsed.__savedAt || 0);
+    if (publishedAt > savedAt) {
+      const fresh = deepClone(DEFAULT_DATA);
+      fresh.theme = normalizeTheme(fresh.theme);
+      return fresh;
+    }
     // shallow-merge top-level with defaults to tolerate new fields
     const merged = Object.assign(deepClone(DEFAULT_DATA), parsed);
     merged.theme = normalizeTheme(merged.theme);
@@ -168,7 +178,8 @@ function loadData() {
 function saveData(data) {
   let serialized;
   try {
-    serialized = JSON.stringify(data);
+    // ختم وقت الحفظ عشان نعرف أي نسخة أحدث: المحلية ولا المنشورة.
+    serialized = JSON.stringify(Object.assign({}, data, { __savedAt: Date.now() }));
     localStorage.setItem(STORAGE_KEY, serialized);
   } catch (e) {
     // مساحة المتصفح امتلأت — بلّغ بدل ما نرمي استثناء وتفشل العملية.
