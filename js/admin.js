@@ -19,6 +19,7 @@
   const GH_REPO_KEY = 'liberta_gh_repo';
   const GH_BRANCH_KEY = 'liberta_gh_branch';
   const GH_TOKEN_KEY = 'liberta_gh_token';
+  const GH_STATUS_KEY = 'liberta_gh_status';
   const SALT_KEY = 'liberta_admin_salt';
   const SESSION_KEY = 'liberta_admin_auth';
   const SESSION_MS = 30 * 60 * 1000;
@@ -473,6 +474,7 @@
     // publish data (static GitHub Pages workflow)
     $('btnExportPublished')?.addEventListener('click', exportPublishedData);
     $('btnPublishNow')?.addEventListener('click', () => publishToGithub($('syncPill'), true));
+    $('btnTestGithub')?.addEventListener('click', testGithubConnection);
 
     // reset data
     $('btnResetData').addEventListener('click', () => {
@@ -590,10 +592,52 @@
       }
       const t = new Date().toLocaleTimeString('ar', { hour: '2-digit', minute: '2-digit' });
       setPill(pill, '<i class="fa-solid fa-cloud-arrow-up"></i> منشور ' + t, false);
+      setGhStatus('آخر نشر ناجح: ' + t + ' — التعديلات هتوصل لكل الأجهزة بعد دقيقة.', true);
       showToast('تم النشر — التعديلات هتوصل لكل الأجهزة بعد دقيقة', 'success');
     } catch (e) {
+      const msg = e && e.message ? e.message : 'خطأ غير معروف';
       setPill(pill, '<i class="fa-solid fa-triangle-exclamation"></i> فشل النشر', false);
-      showToast('فشل النشر: ' + (e && e.message ? e.message : 'خطأ غير معروف'), 'error');
+      setGhStatus('فشل النشر: ' + msg, false);
+      showToast('فشل النشر: ' + msg, 'error');
+    }
+  }
+
+  function setGhStatus(msg, ok) {
+    try { localStorage.setItem(GH_STATUS_KEY, JSON.stringify({ msg, ok, at: Date.now() })); } catch (e) {}
+    renderGhStatus();
+  }
+
+  function renderGhStatus() {
+    const box = $('ghStatus');
+    if (!box) return;
+    const s = ghSettings();
+    let last = null;
+    try { last = JSON.parse(localStorage.getItem(GH_STATUS_KEY) || 'null'); } catch (e) {}
+    const rows = [
+      'الحالة: <strong style="color:' + (ghEnabled() ? 'var(--success)' : 'var(--text-muted)') + '">' + (ghEnabled() ? 'النشر التلقائي مفعّل' : 'متوقف') + '</strong>',
+      'المستودع: ' + esc(s.repo),
+      'الفرع: ' + esc(s.branch),
+      'Token: ' + (s.token ? '<span style="color:var(--success)">محفوظ ✓</span>' : '<span style="color:#e08a8a">غير موجود ✗</span>')
+    ];
+    if (last && last.msg) rows.push('آخر نتيجة: <span style="color:' + (last.ok ? 'var(--success)' : '#e08a8a') + '">' + esc(last.msg) + '</span>');
+    box.innerHTML = rows.join('<br>');
+  }
+
+  async function testGithubConnection() {
+    const s = ghSettings();
+    if (!s.token) { setGhStatus('أدخل التوكن أولاً ثم اضغط حفظ الإعدادات.', false); return; }
+    try {
+      const res = await fetch('https://api.github.com/repos/' + s.repo, {
+        headers: { 'Authorization': 'Bearer ' + s.token, 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.message || ('HTTP ' + res.status));
+      setGhStatus('الاتصال ناجح — الصلاحيات كافية، جرّب «نشر الآن».', true);
+      showToast('الاتصال بـ GitHub شغال ✓', 'success');
+    } catch (e) {
+      const msg = e && e.message ? e.message : 'خطأ غير معروف';
+      setGhStatus('فشل الاتصال: ' + msg, false);
+      showToast('فشل الاتصال: ' + msg, 'error');
     }
   }
 
@@ -1269,6 +1313,7 @@
     if ($('ghRepo')) $('ghRepo').value = ghs.repo;
     if ($('ghBranch')) $('ghBranch').value = ghs.branch;
     if ($('ghToken')) $('ghToken').value = '';
+    renderGhStatus();
     setPreview($('logoPreview'), c.logo || 'assets/logo.png', true);
     setPreview($('heroPreview'), c.heroImage || '', true);
   }

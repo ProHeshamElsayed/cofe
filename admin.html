@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/admin.css?v=6">
 </head>
 <body>
   <!-- Access Gate -->
@@ -396,7 +396,13 @@
                   <small class="muted small">بيُخزّن في متصفحك فقط. الصلاحية المطلوبة: Contents = Read and write.</small>
                 </div>
                 <div class="field field-full">
-                  <button type="button" class="btn-soft" id="btnPublishNow"><i class="fa-solid fa-cloud-arrow-up"></i> نشر الآن على GitHub</button>
+                  <div class="td-actions" style="flex-wrap:wrap">
+                    <button type="button" class="btn-soft" id="btnPublishNow"><i class="fa-solid fa-cloud-arrow-up"></i> نشر الآن على GitHub</button>
+                    <button type="button" class="btn-soft" id="btnTestGithub"><i class="fa-solid fa-plug-circle-check"></i> اختبار الاتصال</button>
+                  </div>
+                </div>
+                <div class="field field-full">
+                  <div id="ghStatus" class="gh-status" style="padding:14px;border-radius:12px;background:rgba(255,241,212,.06);border:1px solid var(--line);font-size:.85rem;line-height:1.9;color:var(--text-muted);">جارٍ التحقق...</div>
                 </div>
                 <div class="field field-full">
                   <label class="field-label">ملاحظة أمان</label>
@@ -597,9 +603,9 @@
   <div class="toast-wrap" id="toastWrap"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/published-data.js"></script>
-  <script src="js/data.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="js/published-data.js?v=6"></script>
+  <script src="js/data.js?v=6"></script>
+  <script src="js/admin.js?v=6"></script>
 </body>
 </html>
 
