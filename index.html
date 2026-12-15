@@ -1900,7 +1900,7 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
     if (!getConfig()) return false;
     if (app) return true;
     try {
-      app = firebase.initializeApp(getConfig(), 'liberta');
+      app = firebase.initializeApp(getConfig());
       db = app.firestore();
       return true;
     } catch (e) {

@@ -1553,7 +1553,7 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
     if (!getConfig()) return false;
     if (app) return true;
     try {
-      app = firebase.initializeApp(getConfig(), 'liberta');
+      app = firebase.initializeApp(getConfig());
       db = app.firestore();
       return true;
     } catch (e) {
@@ -1619,7 +1619,7 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
 })();
 
 </script>
-  <script src="js/published-data.js?v=20"></script>
+  <script src="js/published-data.js?v=21"></script>
   <script>
 /* Shared data & storage for Liberta Cafe Menu */
 const STORAGE_KEY = 'liberta_menu_v1';
