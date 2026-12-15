@@ -91,6 +91,12 @@ window.LIBERTA_PUBLISHED_DATA = {
       "name": "وجبات خفيفة",
       "icon": "fa-burger",
       "order": 5
+    },
+    {
+      "name": "جمعات",
+      "icon": "fa-mug-hot",
+      "order": 1,
+      "id": "cat_21m23hq8g7h"
     }
   ],
   "products": [
@@ -357,5 +363,5 @@ window.LIBERTA_PUBLISHED_DATA = {
       "heroSize": 180
     }
   },
-  "__publishedAt": 1797323814477
+  "__publishedAt": 1797323886259
 };
