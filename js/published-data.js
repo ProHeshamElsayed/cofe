@@ -339,7 +339,7 @@ window.LIBERTA_PUBLISHED_DATA = {
     "dark": true,
     "colors": {
       "accent": "#fff1d4",
-      "base": "#b6a096"
+      "base": "#7e4125"
     },
     "logo": {
       "shape": "plain",
