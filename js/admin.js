@@ -475,6 +475,13 @@
     $('btnExportPublished')?.addEventListener('click', exportPublishedData);
     $('btnPublishNow')?.addEventListener('click', () => publishToGithub($('syncPill'), true));
     $('btnTestGithub')?.addEventListener('click', testGithubConnection);
+    $('ghStatus')?.addEventListener('click', (e) => {
+      if (e.target.closest && e.target.closest('#ghClearToken')) {
+        localStorage.removeItem(GH_TOKEN_KEY);
+        renderGhStatus();
+        showToast('تم مسح التوكن القديم — الصق الجديد واحفظ', 'success');
+      }
+    });
 
     // reset data
     $('btnResetData').addEventListener('click', () => {
@@ -627,7 +634,9 @@
       'الحالة: <strong style="color:' + (ghEnabled() ? 'var(--success)' : 'var(--text-muted)') + '">' + (ghEnabled() ? 'النشر التلقائي مفعّل' : 'متوقف') + '</strong>',
       'المستودع: ' + esc(s.repo),
       'الفرع: ' + esc(s.branch),
-      'Token: ' + (s.token ? '<span style="color:var(--success)">محفوظ ✓</span>' : '<span style="color:#e08a8a">غير موجود ✗</span>')
+      'Token: ' + (s.token
+        ? '<span style="color:var(--success)">محفوظ ✓ (' + esc(s.token.slice(0, 7) + '***' + s.token.slice(-4)) + ')</span> <button type="button" id="ghClearToken" class="btn-icon" style="width:26px;height:26px;font-size:.7rem;vertical-align:middle" title="مسح التوكن"><i class="fa-solid fa-xmark"></i></button>'
+        : '<span style="color:#e08a8a">غير موجود ✗</span>')
     ];
     if (last && last.msg) rows.push('آخر نتيجة: <span style="color:' + (last.ok ? 'var(--success)' : '#e08a8a') + '">' + esc(last.msg) + '</span>');
     box.innerHTML = rows.join('<br>');
