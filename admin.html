@@ -1659,7 +1659,7 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
 })();
 
 </script>
-  <script src="js/published-data.js?v=22"></script>
+  <script src="js/published-data.js?v=23"></script>
   <script>
 /* Shared data & storage for Liberta Cafe Menu */
 const STORAGE_KEY = 'liberta_menu_v1';
@@ -2423,7 +2423,10 @@ function escapeHtml(str) {
       return;
     }
     $('productsEmpty').classList.remove('show');
-    tbody.innerHTML = items.map(p => `
+    tbody.innerHTML = items.map(p => {
+      const sameCat = (data.products || []).filter(x => x.category === p.category);
+      const pos = sameCat.findIndex(x => x.id === p.id);
+      return `
       <tr>
         <td><img class="td-thumb" src="${esc(p.image)}" alt="${esc(p.name)}"></td>
         <td>
@@ -2436,13 +2439,15 @@ function escapeHtml(str) {
         <td>${p.available !== false ? '<span class="pill pill-green">متاح</span>' : '<span class="pill pill-gray">مخفي</span>'}</td>
         <td>
           <div class="td-actions">
+            <button class="btn-icon" data-move-product="${esc(p.id)}" data-dir="up" title="تحريك للأعلى" ${pos === 0 ? 'disabled' : ''}><i class="fa-solid fa-arrow-up"></i></button>
+            <button class="btn-icon" data-move-product="${esc(p.id)}" data-dir="down" title="تحريك للأسفل" ${pos === sameCat.length - 1 ? 'disabled' : ''}><i class="fa-solid fa-arrow-down"></i></button>
             <button class="btn-icon" data-toggle-product="${esc(p.id)}" title="${p.available === false ? 'إظهار' : 'إخفاء'}"><i class="fa-solid ${p.available === false ? 'fa-eye' : 'fa-eye-slash'}"></i></button>
             <button class="btn-icon" data-edit-product="${esc(p.id)}" title="تعديل"><i class="fa-solid fa-pen"></i></button>
             <button class="btn-icon danger" data-del-product="${esc(p.id)}" title="حذف"><i class="fa-solid fa-trash"></i></button>
           </div>
         </td>
-      </tr>
-    `).join('');
+      </tr>`;
+    }).join('');
 
     qa('[data-toggle-product]', tbody).forEach(btn => btn.addEventListener('click', () => {
       const item = (data.products || []).find(x => x.id === btn.dataset.toggleProduct);
@@ -2452,8 +2457,27 @@ function escapeHtml(str) {
       refreshAll();
       showToast(item.available ? 'تم إظهار المنتج' : 'تم إخفاء المنتج', 'success');
     }));
+    qa('[data-move-product]', tbody).forEach(btn => btn.addEventListener('click', () => moveProduct(btn.dataset.moveProduct, btn.dataset.dir)));
     qa('[data-edit-product]', tbody).forEach(btn => btn.addEventListener('click', () => openProductForm(btn.dataset.editProduct)));
     qa('[data-del-product]', tbody).forEach(btn => btn.addEventListener('click', () => deleteProduct(btn.dataset.delProduct)));
+  }
+
+  function moveProduct(id, dir) {
+    const all = data.products || [];
+    const item = all.find(x => x.id === id);
+    if (!item) return;
+    const same = all.filter(x => x.category === item.category);
+    const pos = same.findIndex(x => x.id === id);
+    const target = dir === 'up' ? pos - 1 : pos + 1;
+    if (target < 0 || target >= same.length) return;
+    const other = same[target];
+    const i1 = all.indexOf(item);
+    const i2 = all.indexOf(other);
+    all[i1] = other;
+    all[i2] = item;
+    saveData(data);
+    refreshAll();
+    showToast('تم تغيير ترتيب المنتج', 'success');
   }
 
   function deleteProduct(id) {
