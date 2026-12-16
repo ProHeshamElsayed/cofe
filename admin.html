@@ -1535,9 +1535,9 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
 (function () {
   'use strict';
   var CFG_KEY = 'liberta_firebase_config';
-  var COLLECTION = 'menu';
-  var DOC = 'main';
-  var app = null, db = null, unsub = null;
+  var MAIN = 'menu/main';
+  var app = null, db = null, unsubMain = null, unsubProducts = null;
+  var cachedMain = null, cachedProducts = [];
 
   function getConfig() {
     try { return JSON.parse(localStorage.getItem(CFG_KEY) || 'null'); }
@@ -1562,24 +1562,64 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
     }
   }
 
+  // المنتجات في مستندات منفصلة عشان ما نكسرش حد الـ 1MB بتاع Firestore.
   function push(data) {
     if (!init()) return Promise.resolve(false);
     try {
-      var payload = Object.assign({}, data, { __cloudAt: Date.now() });
-      delete payload.__savedAt;
-      return db.collection(COLLECTION).doc(DOC).set(payload).then(function () { return true; })
+      var mainRef = db.doc(MAIN);
+      var main = Object.assign({}, data);
+      delete main.__savedAt;
+      delete main.products;
+      main.productIds = (data.products || []).map(function (p) { return p.id; });
+      main.__cloudAt = Date.now();
+
+      var productsRef = mainRef.collection('products');
+      var batch = db.batch();
+      batch.set(mainRef, main);
+
+      var ids = {};
+      (data.products || []).forEach(function (p) {
+        ids[String(p.id)] = true;
+        batch.set(productsRef.doc(String(p.id)), p);
+      });
+
+      return productsRef.get().then(function (snap) {
+        snap.forEach(function (doc) {
+          if (!ids[doc.id]) batch.delete(doc.ref);
+        });
+        return batch.commit();
+      }).then(function () { return true; })
         .catch(function (e) { console.warn('Firebase push failed', e); return false; });
     } catch (e) {
+      console.warn('Firebase push failed', e);
       return Promise.resolve(false);
     }
   }
 
+  function emit(onData) {
+    if (!cachedMain || !onData) return;
+    var d = Object.assign({}, cachedMain);
+    var ids = cachedMain.productIds || [];
+    var list = ids.map(function (id) {
+      return cachedProducts.find(function (p) { return p.id === id; });
+    }).filter(Boolean);
+    d.products = list.length ? list : (cachedMain.products || []);
+    onData(d);
+  }
+
   function watch(onData) {
     if (!init()) return;
-    if (unsub) { unsub(); unsub = null; }
+    if (unsubMain) { unsubMain(); unsubMain = null; }
+    if (unsubProducts) { unsubProducts(); unsubProducts = null; }
     try {
-      unsub = db.collection(COLLECTION).doc(DOC).onSnapshot(function (snap) {
-        if (snap.exists) onData(snap.data());
+      var mainRef = db.doc(MAIN);
+      unsubMain = mainRef.onSnapshot(function (snap) {
+        if (snap.exists) { cachedMain = snap.data(); emit(onData); }
+      }, function (e) { console.warn('Firebase watch failed', e); });
+      unsubProducts = mainRef.collection('products').onSnapshot(function (snap) {
+        cachedProducts = [];
+        snap.forEach(function (doc) { cachedProducts.push(doc.data()); });
+        emit(onData);
       }, function (e) { console.warn('Firebase watch failed', e); });
     } catch (e) { console.warn('Firebase watch failed', e); }
   }
@@ -1619,7 +1659,7 @@ body.theme-light ::-webkit-scrollbar-thumb { background: #ccb896; border-color: 
 })();
 
 </script>
-  <script src="js/published-data.js?v=21"></script>
+  <script src="js/published-data.js?v=22"></script>
   <script>
 /* Shared data & storage for Liberta Cafe Menu */
 const STORAGE_KEY = 'liberta_menu_v1';
@@ -1889,6 +1929,8 @@ function escapeHtml(str) {
     authReady = true;
     showGate(false);
     init();
+    // ترحيل البيانات القديمة إلى الصيغة الجديدة (منتجات منفصلة) عند أول دخول.
+    if (window.LIBERTA_FB && window.LIBERTA_FB.getConfig()) window.LIBERTA_FB.push(data);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
